@@ -282,9 +282,6 @@
     if (MENU_SECTION_IDS.indexOf(id) === -1) return;
     if (!document.getElementById(id)) return;
     e.preventDefault();
-    if (isMobileNavViewport()) {
-      closeMobileNavMenu();
-    }
     lockNavForScroll(id);
     scrollToSectionId(id, "smooth");
   });
@@ -1366,41 +1363,6 @@
     } else {
       scheduleDraw();
     }
-  })();
-
-  // t340u: длинные отзывы — clamp 6 строк + «Читать полностью»
-  (function initReviewReadMore() {
-    var texts = document.querySelectorAll("#reviews .klyuch-review-text");
-    if (!texts.length) return;
-
-    function attachIfOverflow(p) {
-      if (p.nextElementSibling && p.nextElementSibling.classList.contains("klyuch-review-read-more")) {
-        return;
-      }
-      if (p.classList.contains("is-expanded")) return;
-      if (p.scrollHeight <= p.clientHeight + 2) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "klyuch-review-read-more";
-      btn.textContent = "Читать полностью";
-      btn.addEventListener("click", function () {
-        var expanded = p.classList.toggle("is-expanded");
-        btn.textContent = expanded ? "Свернуть" : "Читать полностью";
-      });
-      p.insertAdjacentElement("afterend", btn);
-    }
-
-    texts.forEach(function (p) {
-      p.classList.add("klyuch-review-text--clampable");
-    });
-
-    function measureAll() {
-      texts.forEach(attachIfOverflow);
-    }
-
-    window.requestAnimationFrame(measureAll);
-    window.addEventListener("load", measureAll);
-    window.addEventListener("resize", measureAll);
   })();
 
 })();
