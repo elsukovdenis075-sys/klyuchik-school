@@ -1,0 +1,179 @@
+{
+  "photos_downloaded": [
+    "lesson-whiteboard.jpg",
+    "irina-portrait-orange.jpg",
+    "lesson-boy-whiteboard.jpg",
+    "lesson-girl-math.jpg",
+    "play-rainbow-blocks.jpg",
+    "kids-autumn-whiteboard.jpg",
+    "graduation-diplomas.jpg",
+    "zanyatie-01.jpg",
+    "kids-porch.jpg",
+    "holiday-event.jpg",
+    "kids-play.jpg"
+  ],
+  "block_mapping": [
+    {
+      "block": "images/main-slider/1.jpg",
+      "source_file": "lesson-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/lesson-whiteboard.jpg",
+      "size": "1920x660"
+    },
+    {
+      "block": "images/main-slider/2.jpg",
+      "source_file": "kids-autumn-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-autumn-whiteboard.jpg",
+      "size": "1920x660"
+    },
+    {
+      "block": "images/main-slider/3.jpg",
+      "source_file": "play-rainbow-blocks.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/play-rainbow-blocks.jpg",
+      "size": "1920x660"
+    },
+    {
+      "block": "images/resource/1.png",
+      "source_file": "irina-portrait-orange.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/irina-portrait-orange.jpg",
+      "size": "574x374"
+    },
+    {
+      "block": "images/resource/2.png",
+      "source_file": "resource/2.png",
+      "source_url": "https://world5.commonsupport.com/html2/kindergarten/images/resource/2.png",
+      "size": "685x443",
+      "note": "блок «С чем приходят» — центр; в ZIP заглушка, файл с демо шаблона"
+    },
+    {
+      "block": "images/resource/1.jpg",
+      "source_file": "lesson-boy-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/lesson-boy-whiteboard.jpg",
+      "size": "190x190"
+    },
+    {
+      "block": "images/resource/2.jpg",
+      "source_file": "play-rainbow-blocks.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/play-rainbow-blocks.jpg",
+      "size": "190x190"
+    },
+    {
+      "block": "images/resource/3.jpg",
+      "source_file": "graduation-diplomas.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/graduation-diplomas.jpg",
+      "size": "190x190"
+    },
+    {
+      "block": "images/resource/4.jpg",
+      "source_file": "kids-play.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-play.jpg",
+      "size": "190x190"
+    },
+    {
+      "block": "images/team/1.jpg",
+      "source_file": "irina-portrait-orange.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/irina-portrait-orange.jpg",
+      "size": "270x375"
+    },
+    {
+      "block": "images/gallery/1.jpg",
+      "source_file": "lesson-boy-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/lesson-boy-whiteboard.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/2.jpg",
+      "source_file": "lesson-girl-math.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/lesson-girl-math.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/3.jpg",
+      "source_file": "play-rainbow-blocks.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/play-rainbow-blocks.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/4.jpg",
+      "source_file": "kids-autumn-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-autumn-whiteboard.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/5.jpg",
+      "source_file": "graduation-diplomas.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/graduation-diplomas.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/6.jpg",
+      "source_file": "zanyatie-01.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/zanyatie-01.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/7.jpg",
+      "source_file": "kids-porch.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-porch.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/gallery/8.jpg",
+      "source_file": "holiday-event.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/holiday-event.jpg",
+      "size": "270x240"
+    },
+    {
+      "block": "images/product/1.jpg",
+      "source_file": "lesson-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/lesson-whiteboard.jpg",
+      "size": "270x275"
+    },
+    {
+      "block": "images/product/2.jpg",
+      "source_file": "kids-autumn-whiteboard.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-autumn-whiteboard.jpg",
+      "size": "270x275"
+    },
+    {
+      "block": "images/product/3.jpg",
+      "source_file": "graduation-diplomas.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/graduation-diplomas.jpg",
+      "size": "270x275"
+    },
+    {
+      "block": "images/product/4.jpg",
+      "source_file": "kids-play.jpg",
+      "source_url": "https://klyuchik-school.ru/assets/photos/kids-play.jpg",
+      "size": "270x275"
+    }
+  ],
+  "site_meta": {
+    "brand": {
+      "name": "Ключик",
+      "tagline": "онлайн-школа",
+      "accent": "#C4704B",
+      "phone": "+7 (903) 043-67-63",
+      "phone_href": "tel:+79030436763",
+      "telegram": "https://t.me/irina_elsukova_0",
+      "telegram_channel": "https://t.me/klushikkk",
+      "max_channel": "https://max.ru/channel_klyuchik_nn",
+      "inn": "526322736642",
+      "address": "ул. 40 лет Победы, 10",
+      "city": "Н. Новгород · Приокский",
+      "map_embed": "https://yandex.ru/map-widget/v1/?ll=43.948060%2C56.223750&z=16&pt=43.948060%2C56.223750&l=map&lang=ru_RU"
+    },
+    "hero": {
+      "eyebrow": "Онлайн по России · очно в Нижнем Новгороде",
+      "title": "Подготовка к школе, чтение и почерк · 5–11 лет",
+      "subtitle": "Занятия ведёт основатель — Ирина Елсукова",
+      "offer": "Диагностика · 60 минут · 1 199 ₽",
+      "photo": "lesson-whiteboard.jpg",
+      "slider_photos": [
+        "lesson-whiteboard.jpg",
+        "kids-autumn-whiteboard.jpg",
+        "play-rainbow-blocks.jpg"
+      ]
+    },
+    "source_url": "https://klyuchik-school.ru/"
+  }
+}

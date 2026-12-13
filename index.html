@@ -1,466 +1,868 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <script>
-    (function () {
-      var p = location.pathname;
-      if (p.length > 1 && !p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) {
-        location.replace(p + "/" + location.search + location.hash);
-     }
-    })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#fff8f3" />
-  <meta name="color-scheme" content="light" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="description" content="Ключик — школа Ирины Елсуковой. Подготовка к школе, чтение, почерк. Занятия и диагностика — 60 минут. 1 199 ₽, курс 4 — 3 999 ₽, 8 — 6 999 ₽. Онлайн и Н. Новгород." />
-  <meta name="keywords" content="подготовка к школе Нижний Новгород, репетитор 1 класс, дисграфия онлайн, чтение для детей, Ключик, Елсукова" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Подготовка к школе, чтение и почерк — школа «Ключик»" />
-  <meta property="og:description" content="Подготовка к школе, чтение, почерк. Занятия и диагностика — 60 минут. 1 199 ₽, курс 4 — 3 999 ₽, 8 — 6 999 ₽. Онлайн и очно в Н. Новгороде." />
-  <meta property="og:url" content="https://klyuchik-school.ru/" />
-  <meta property="og:image" content="https://klyuchik-school.ru/assets/photos/irina-portrait-orange.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://klyuchik-school.ru/" />
-  <title>Подготовка к школе, чтение и почерк — «Ключик», Н. Новгород</title>
-  <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-  <!-- Шрифты неблокирующие: страница открывается сразу, даже если Google Fonts режут -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=site-20261123g" />
-  <script type="application/ld+json" id="schema-local-business">
-  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Ключик — онлайн-школа Ирины Елсуковой","description":"Подготовка к школе, чтение, почерк. Диагностика и занятия — 60 минут. 1 199 ₽, курс 4 — 3 999 ₽, 8 — 6 999 ₽. Онлайн и очно в Нижнем Новгороде.","areaServed":"Нижний Новгород","url":"https://klyuchik-school.ru/"}
- </script>
+    <meta charset="UTF-8">
+    <title>Школа «Ключик» — подготовка к школе, чтение и почерк</title>
+
+    <!-- mobile responsive meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link rel="stylesheet" href="css/common-style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+
+    <link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/klyuch-overrides.css?v=t339u">
+
 </head>
-<body class="theme-kids layout-main">
-  <script>
-    (function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var deep = /[?&]to=/.test(location.search) || (location.hash && location.hash.length > 1);
-      if (!reduce && !deep) document.documentElement.classList.add("motion-ok");
-    })();
-  </script>
-  <div class="key-open" aria-hidden="true"><span class="key-open__glyph">🔑</span></div>
-  <div class="sky-deco" aria-hidden="true">
-    <span class="cloud cloud--1"></span>
-    <span class="cloud cloud--2"></span>
-    <span class="star star--1">★</span>
-    <span class="star star--2">★</span>
-    <span class="star star--3">✦</span>
-  </div>
- <a class="skip-link" href="#main">К содержанию</a>
-
-  <header class="header">
-    <div class="wrap header__inner">
-      <a class="logo logo--brand logo--lockup" href="#" aria-label="Ключик — онлайн-школа">
-        <img class="logo__emblem" src="assets/brand/logo-emblem.png" width="221" height="240" alt="" />
-        <span class="logo__words">
-          <span class="logo__name">Ключик</span>
-          <span class="logo__sub">онлайн-школа</span>
-        </span>
-      </a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="visually-hidden">Меню</span>
-     </button>
-      <nav class="nav" id="site-nav" aria-label="Разделы">
-        <button type="button" class="nav-close" id="nav-close" aria-label="Закрыть меню">✕</button>
-        <a href="#for-parents">Знакомо?</a>
-        <a href="#teacher">Педагог</a>
-        <a href="#directions">Направления</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#pricing">Цены</a>
-        <a href="#signup">Запись</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-    </div>
-    <div class="scroll-key" aria-hidden="true"><span class="scroll-key__bar"><span class="scroll-key__fill" id="scroll-key-fill"></span></span></div>
-  </header>
-  <p class="chapter" id="chapter" hidden><span id="chapter-label"></span></p>
-  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
-
-  <main id="main">
-    <section class="hero" id="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <div class="hero__badges" hidden></div>
-          <p class="eyebrow" id="hero-eyebrow">Онлайн по России · очно в Нижнем Новгороде</p>
-          <p class="hero__brand-line" aria-hidden="true">Школа «Ключик»</p>
-          <h1 id="hero-title">Подготовка к школе, чтение и почерк · 5–11 лет</h1>
-          <p class="hero__usp" id="hero-usp">Занятия ведёт основатель — Ирина Елсукова</p>
-          <p class="hero__tagline visually-hidden" id="hero-tagline" hidden>Подберём подход к вашему ребёнку</p>
-          <p class="hero__offer" id="hero-offer">Диагностика · 60 минут · <span class="price-lock">1&nbsp;199&nbsp;₽</span></p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--shine btn--hero-main" id="btn-hero-signup" href="#signup">Записаться на диагностику</a>
-            <a class="btn btn--ghost" id="btn-hero-irina" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener">Написать Ирине</a>
-          </div>
-          <p class="hero__socials hero__socials--channel visually-hidden" aria-hidden="true" hidden>
-            <a id="btn-telegram" href="https://t.me/klushikkk" target="_blank" rel="noopener">Telegram</a>
-            <a id="btn-max" href="#" target="_blank" rel="noopener" hidden>Max</a>
-          </p>
-          <p class="hero__city" id="hero-city" hidden></p>
+<body class="home-one">
+<header class="header clearfix">
+    <div class="main-header stricky bubble klyuch-header-v206">
+        <div class="container-fluid klyuch-header-container">
+            <div class="klyuch-header-toolbar">
+                <button type="button" class="navbar-toggle klyuch-header-toggle" data-toggle="collapse" data-target=".klyuch-header-v206 .navbar-collapse" aria-label="Открыть меню">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="klyuch-brand" href="#hero">
+                    <img class="klyuch-brand__icon" src="images/logo/klyuch-key-heart.png" width="80" height="80" alt="">
+                    <span class="klyuch-brand__text">Школа «Ключик»</span>
+                </a>
+                <div class="klyuch-header-toolbar__actions">
+                    <a class="klyuch-btn klyuch-btn--outline klyuch-header-phone" href="tel:+79030436763">
+                        <span class="klyuch-header-phone__icon" aria-hidden="true"><i class="fa fa-phone"></i></span>
+                        <span class="klyuch-header-phone__text">+7 (903) 043-67-63</span>
+                    </a>
+                    <a class="klyuch-btn klyuch-btn--outline klyuch-header-tg" href="https://t.me/irina_elsukova_0" aria-label="Написать Ирине">
+                        <span class="klyuch-header-tg__icon" aria-hidden="true"><i class="fa fa-paper-plane"></i></span>
+                        <span class="klyuch-header-tg__text">Написать Ирине</span>
+                    </a>
+                    <a class="klyuch-btn klyuch-btn--fill" href="#signup">Записаться</a>
+                </div>
+            </div>
+            <nav class="mainmenu-area" aria-label="Основное меню">
+                <div class="navbar" role="navigation">
+                    <div class="navbar-collapse collapse klyuch-nav-bar">
+                        <button type="button" class="klyuch-nav-drawer-close" data-klyuch-nav-close aria-label="Закрыть меню"><span aria-hidden="true">&times;</span></button>
+                        <ul>
+                            <li class="current"><a href="#hero">Главная</a></li>
+                            <li><a href="#for-parents">Родителям</a></li>
+                            <li><a href="#teacher">Педагог</a></li>
+                            <li><a href="#reviews">Почему мы?</a></li>
+                            <li><a href="#pricing">Направления</a></li>
+                            <li><a href="#signup">Запись</a></li>
+                            <li><a href="#contacts">Контакты</a></li>
+                        </ul>
+                        <div class="klyuch-nav-mobile-actions" aria-label="Контакты и запись">
+                            <a class="klyuch-btn klyuch-btn--outline klyuch-header-phone" href="tel:+79030436763">+7 (903) 043-67-63</a>
+                            <a class="klyuch-btn klyuch-btn--outline" href="https://t.me/irina_elsukova_0">Написать Ирине</a>
+                            <a class="klyuch-btn klyuch-btn--fill" href="#signup">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
         </div>
-        <div class="hero__media">
-          <div class="hero__frame" id="hero-frame">
-            <img id="hero-photo" src="assets/photos/lesson-whiteboard.jpg" alt="Ирина Васильевна Елсукова на занятии" width="768" height="1024" decoding="async" onerror="this.onerror=null;this.src='assets/placeholder.svg';" />
-            <video
-              id="hero-video"
-              class="hero__video"
-              controls
-              playsinline
-              preload="none"
-              poster="assets/photos/lesson-whiteboard.jpg"
-              hidden
-            ></video>
-            <button type="button" class="media-play" id="hero-play" aria-label="Смотреть видео">
-              <span class="media-play__paw" aria-hidden="true">🐾</span>
-              <span class="media-play__tri" aria-hidden="true">▶</span>
+    </div>
+</header>
+<div class="klyuch-nav-drawer-backdrop" data-klyuch-nav-close aria-hidden="true"></div>
+
+
+
+<section class="klyuch-hero-static" id="hero">
+    <div class="container">
+        <div class="row klyuch-hero-static__grid">
+            <div class="col-md-6 col-sm-12 klyuch-hero-static__copy">
+                <p class="klyuch-hero-eyebrow">Нижний Новгород · Приокский район</p>
+                <h1 class="klyuch-hero-static__title">Подготовка к школе, чтение и почерк</h1>
+                <p class="klyuch-hero-static__lead">Ребёнок учится в своём темпе — в спокойной, доброжелательной среде. Один педагог — один ребёнок, без давления и зубрёжки.</p>
+                <ul class="klyuch-hero-facts klyuch-check-list">
+                    <li>Формат: один педагог — один ребёнок</li>
+                    <li>Диагностика 60 минут — 1&nbsp;199&nbsp;₽, без бумажного отчёта</li>
+                    <li>Обратная связь родителю после каждого занятия</li>
+                </ul>
+                <a href="#signup" class="klyuch-btn klyuch-btn--fill klyuch-btn--hero-cta">Записаться на пробное занятие</a>
+            </div>
+            <div class="col-md-6 col-sm-12 klyuch-hero-static__media">
+                <figure class="klyuch-hero-static__figure blur-frame blur-frame--hero">
+                    <img class="blur-frame__bg" src="images/full/photos/graduation-diplomas.jpg" alt="" aria-hidden="true" decoding="async">
+                    <img class="blur-frame__img" src="images/full/photos/graduation-diplomas.jpg" alt="Дети школы «Ключик» с дипломами" width="1024" height="768" loading="eager" decoding="async">
+                </figure>
+                <div class="klyuch-hero-static__badges">
+                    <span class="klyuch-hero-pill">Диагностика 60 минут</span>
+                    <span class="klyuch-hero-pill">Первая встреча 1&nbsp;199&nbsp;₽</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="klyuch-section-wave klyuch-section-wave--to-white klyuch-section-wave--after-hero" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+        <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#FFFFFF"></path>
+        <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+</div>
+
+<section class="about klyuch-about-rounded" id="for-parents">
+    <div class="container klyuch-for-parents__wrap">
+        <div class="section-title center klyuch-about-section-title klyuch-for-parents__head">
+            <h2>Учим в игре и в <span>темпе ребёнка</span></h2>
+        </div>
+        <div class="klyuch-for-parents__grid">
+            <div class="klyuch-for-parents__media">
+                <div class="klyuch-for-parents-gallery" data-klyuch-photos-gallery data-klyuch-photos-gallery-initial="3">
+                    <div class="klyuch-for-parents-gallery__frame">
+                        <div class="klyuch-photos-gallery__stage">
+                            <button type="button" class="klyuch-for-parents-gallery__main" data-klyuch-photos-gallery-open aria-label="Открыть фото крупнее">
+                                <span class="blur-frame blur-frame--fill" data-blur-frame-mode="auto">
+                                    <img class="blur-frame__bg" src="images/full/photos/kids-autumn-whiteboard.jpg" alt="" aria-hidden="true" decoding="async">
+                                    <img class="klyuch-for-parents-gallery__main-img blur-frame__img" src="images/full/photos/kids-autumn-whiteboard.jpg" alt="Осенние задания с детьми" width="1024" height="768" decoding="async">
+                                </span>
+                                <span class="klyuch-photos-gallery__caption-pill" data-klyuch-photos-gallery-label>Осенние задания с детьми</span>
+                            </button>
+                            <button type="button" class="klyuch-photos-gallery__nav klyuch-photos-gallery__nav--prev" data-klyuch-photos-gallery-prev aria-label="Предыдущее фото" hidden><span class="klyuch-photos-gallery__nav-icon" aria-hidden="true"></span></button>
+                            <button type="button" class="klyuch-photos-gallery__nav klyuch-photos-gallery__nav--next" data-klyuch-photos-gallery-next aria-label="Следующее фото"><span class="klyuch-photos-gallery__nav-icon" aria-hidden="true"></span></button>
+                        </div>
+                        <p class="klyuch-for-parents__badge" aria-hidden="false">Онлайн и очно · 5–11 лет</p>
+                    </div>
+                    <div class="klyuch-for-parents-gallery__thumbs klyuch-photos-gallery__thumbs" role="tablist" aria-label="Фото занятий и праздников"></div>
+                    <p class="klyuch-for-parents-gallery__hint klyuch-photos-gallery__hint">Нажмите на миниатюру, чтобы сменить фото, или на большое фото — чтобы открыть крупнее</p>
+                </div>
+            </div>
+            <div class="klyuch-for-parents-card">
+                <div class="post-content klyuch-for-parents-card__body">
+                    <div class="text"><p>Подготовка к школе, чтение, почерк и поддержка учеников 1–4 класса. Один педагог — один ребёнок: онлайн по всей России или очно в Приокском районе Нижнего Новгорода. Сначала понимаем ребёнка — потом учим, без давления и зубрёжки.</p></div>
+                    <ul class="list klyuch-for-parents__list klyuch-check-list">
+                        <li>Формат: один педагог — один ребёнок</li>
+                        <li>Диагностика 60 минут — 1&nbsp;199&nbsp;₽, без бумажного отчёта</li>
+                        <li>Обратная связь родителю после каждого занятия</li>
+                    </ul>
+                    <div class="klyuch-for-parents__actions">
+                        <a href="#signup" class="klyuch-teacher-btn klyuch-teacher-btn--fill">Записаться на диагностику</a>
+                        <a href="https://t.me/irina_elsukova_0" class="klyuch-teacher-btn klyuch-teacher-btn--outline" target="_blank" rel="noopener noreferrer">Написать Ирине</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="feature klyuch-reveal-root klyuch-feature-template klyuch-pains-t306u klyuch-pains-t308u klyuch-pains-t310u" id="pains">
+    <div class="container klyuch-pains-t308u__container">
+        <div class="section-title center pb-60 klyuch-pains-t306u__title">
+            <h2>С чем <span>приходят</span></h2>
+        </div>
+        <div class="klyuch-pains-hub">
+            <svg class="klyuch-pains-hub__connectors" aria-hidden="true" focusable="false">
+                <g class="klyuch-pains-hub__connectors-layer"></g>
+            </svg>
+            <div class="klyuch-pains-hub__col klyuch-pains-hub__col--left">
+                <div class="item right klyuch-pains-point klyuch-pains-point--left klyuch-pains-point--slot-1">
+                    <div class="klyuch-pains-point__body">
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Боится школы</a></h4>
+                            <p>Тревожится перед 1 классом и новыми заданиями.</p>
+                        </div>
+                        <div class="icon"><span class="icon-food"></span></div>
+                    </div>
+                </div>
+                <div class="item right klyuch-pains-point klyuch-pains-point--left klyuch-pains-point--slot-2">
+                    <div class="klyuch-pains-point__body">
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Домашка даётся тяжело</a></h4>
+                            <p>Чтение или письмо каждый вечер заканчиваются спором.</p>
+                        </div>
+                        <div class="icon"><span class="icon-blocks"></span></div>
+                    </div>
+                </div>
+                <div class="item right klyuch-pains-point klyuch-pains-point--left klyuch-pains-point--slot-3">
+                    <div class="klyuch-pains-point__body">
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Ошибки в тетради</a></h4>
+                            <p>Учитель недоволен, ребёнок не хочет пробовать снова.</p>
+                        </div>
+                        <div class="icon"><span class="icon-school"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="klyuch-pains-hub__center" aria-hidden="false">
+                <div class="klyuch-pains-hub__photo-ring">
+                    <img class="klyuch-pains-hub__photo" src="images/resource/2.png?v=demo" alt="" width="260" height="260" decoding="async">
+                </div>
+            </div>
+
+            <div class="klyuch-pains-hub__col klyuch-pains-hub__col--right">
+                <div class="item left klyuch-pains-point klyuch-pains-point--right klyuch-pains-point--slot-1">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-library"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Умный, но быстро устаёт</a></h4>
+                            <p>Соображает быстро, но за столом устаёт и отвлекается.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--right klyuch-pains-point--slot-2">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-paint-1"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Скоро в 1 класс</a></h4>
+                            <p>Буквы знает, но усидчивости и готовности к школе пока не хватает.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--right klyuch-pains-point--slot-3">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-gestures"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#pricing">Отставание по программе</a></h4>
+                            <p>Нужна поддержка по чтению, письму или математике в 1–4 классе.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="klyuch-pains-hub__mobile-list">
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-food"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Боится школы</a></h4>
+                            <p>Тревожится перед 1 классом и новыми заданиями.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-blocks"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Домашка даётся тяжело</a></h4>
+                            <p>Чтение или письмо каждый вечер заканчиваются спором.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-school"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Ошибки в тетради</a></h4>
+                            <p>Учитель недоволен, ребёнок не хочет пробовать снова.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-library"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Умный, но быстро устаёт</a></h4>
+                            <p>Соображает быстро, но за столом устаёт и отвлекается.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-paint-1"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#for-parents">Скоро в 1 класс</a></h4>
+                            <p>Буквы знает, но усидчивости и готовности к школе пока не хватает.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item left klyuch-pains-point klyuch-pains-point--mobile">
+                    <div class="klyuch-pains-point__body">
+                        <div class="icon"><span class="icon-gestures"></span></div>
+                        <div class="klyuch-feature-item-text">
+                            <h4><a href="#pricing">Отставание по программе</a></h4>
+                            <p>Нужна поддержка по чтению, письму или математике в 1–4 классе.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="klyuch-section-wave klyuch-section-wave--to-mint" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+        <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#F3FBF9"></path>
+        <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+</div>
+
+<section class="team klyuch-team-rounded klyuch-teacher-mint" id="teacher">
+    <div class="container klyuch-teacher__wrap">
+        <div class="section-title center klyuch-teacher__head">
+            <h2>Педагог <span>школы «Ключик»</span></h2>
+        </div>
+
+        <div class="klyuch-teacher__grid">
+            <div class="klyuch-teacher__media">
+                <div class="klyuch-teacher-gallery klyuch-teacher-gallery-t312u" data-klyuch-photos-gallery data-klyuch-photos-gallery-album="teacher">
+                    <div class="klyuch-photos-gallery__stage">
+                        <button type="button" class="klyuch-teacher-gallery__main" data-klyuch-photos-gallery-open aria-label="Открыть фото крупнее">
+                            <span class="blur-frame blur-frame--fill" data-blur-frame-mode="auto">
+                                <img class="blur-frame__bg" src="images/full/photos/irina-portrait-orange.jpg" alt="" aria-hidden="true" decoding="async">
+                                <img class="klyuch-teacher-gallery__main-img blur-frame__img" src="images/full/photos/irina-portrait-orange.jpg" alt="Елсукова Ирина Васильевна" width="768" height="1024" decoding="async">
+                            </span>
+                            <span class="klyuch-photos-gallery__caption-pill" data-klyuch-photos-gallery-label>Елсукова Ирина Васильевна</span>
+                        </button>
+                        <button type="button" class="klyuch-photos-gallery__nav klyuch-photos-gallery__nav--prev" data-klyuch-photos-gallery-prev aria-label="Предыдущее фото" hidden><span class="klyuch-photos-gallery__nav-icon" aria-hidden="true"></span></button>
+                        <button type="button" class="klyuch-photos-gallery__nav klyuch-photos-gallery__nav--next" data-klyuch-photos-gallery-next aria-label="Следующее фото"><span class="klyuch-photos-gallery__nav-icon" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="klyuch-teacher-gallery__thumbs klyuch-photos-gallery__thumbs" role="tablist" aria-label="Документы и сертификаты"></div>
+                    <p class="klyuch-teacher-gallery__hint klyuch-photos-gallery__hint">Нажмите на миниатюру, чтобы сменить фото, или на большое фото — чтобы открыть крупнее</p>
+                </div>
+            </div>
+
+            <div class="klyuch-teacher-card">
+                <p class="klyuch-teacher-card__badge">Педагог и основатель</p>
+                <div class="klyuch-teacher-card__name-row">
+                    <h3 class="klyuch-teacher-card__name">Елсукова Ирина Васильевна</h3>
+                    <img class="klyuch-teacher-card__portrait" src="images/full/photos/irina-portrait-orange.jpg" alt="" width="72" height="72" decoding="async">
+                </div>
+                <p class="klyuch-teacher-card__role">Основатель и директор школы «Ключик»</p>
+                <div class="klyuch-teacher-card__bio">
+                    <p>Учитель русского языка и литературы, диплом НГПУ. Работает с детьми 5–11 лет: подготовка к школе, осознанное чтение, почерк и поддержка по программе 1–4 класса.</p>
+                    <p>Занятия индивидуальные — один педагог и один ребёнок; без давления и зубрёжки. Онлайн по всей России и очно в Приокском районе Нижнего Новгорода.</p>
+                </div>
+                <ul class="klyuch-teacher-card__facts">
+                    <li>Диплом НГПУ</li>
+                    <li>Дети 5–11 лет</li>
+                    <li>1 на 1 с ребёнком</li>
+                </ul>
+                <div class="klyuch-teacher-card__actions">
+                    <a class="klyuch-teacher-btn klyuch-teacher-btn--fill" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener noreferrer"><i class="fa fa-paper-plane" aria-hidden="true"></i> Написать в Telegram</a>
+                    <a class="klyuch-teacher-btn klyuch-teacher-btn--outline" href="tel:+79030436763"><i class="fa fa-phone" aria-hidden="true"></i> Позвонить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="call-out klyuch-callout-compact klyuch-callout-strip klyuch-callout-diagnostic">
+    <div class="container">
+        <div class="row klyuch-callout-row">
+
+            <div class="column col-md-9 col-sm-12 col-xs-12">
+                <div class="text-left clearfix klyuch-callout-copy">
+                    <h2>Диагностика · 60 минут · 1&nbsp;199&nbsp;₽</h2>
+                    <p>Запишитесь на первую встречу: познакомимся, посмотрим уровень и обсудим план без оценки «на двойку».</p>
+                </div>
+                    
+            </div>
+
+            <div class="column col-md-3 col-sm-12 col-xs-12">
+                <div class="text-right padd-top-20 klyuch-callout-actions">
+                    <a href="#signup" class="theme-btn btn-style-one btn-klyuch-white-green">Записаться</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="two-column klyuch-reviews-section" id="reviews">
+    <div class="container klyuch-reviews-wrap">
+        <div class="section-title center klyuch-reviews-section__head">
+            <h2>Почему <span>мы?</span></h2>
+        </div>
+        <div class="klyuch-reviews-grid">
+            <div class="klyuch-reviews-col klyuch-reviews-col--lesson">
+                <div class="section-title klyuch-reviews-heading">
+                    <h3>Так проходят <span>занятия!</span></h3>
+                </div>
+                <div class="klyuch-lesson-stack" aria-label="Этапы занятия">
+                    <article class="klyuch-lesson-card">
+                        <span class="klyuch-lesson-card__accent" aria-hidden="true"></span>
+                        <h3 class="klyuch-lesson-card__title">10 минут</h3>
+                        <p class="klyuch-lesson-card__text">Контакт: ребёнок понимает, что его не ругают за ошибки.</p>
+                        <div class="klyuch-lesson-card__meta">
+                            <span class="klyuch-lesson-meta-pill"><i class="fa fa-clock-o" aria-hidden="true"></i> 10 минут</span>
+                        </div>
+                    </article>
+                    <article class="klyuch-lesson-card">
+                        <span class="klyuch-lesson-card__accent" aria-hidden="true"></span>
+                        <h3 class="klyuch-lesson-card__title">40 минут</h3>
+                        <p class="klyuch-lesson-card__text">Игра, задания, движение — столько, сколько держит внимание.</p>
+                        <div class="klyuch-lesson-card__meta">
+                            <span class="klyuch-lesson-meta-pill"><i class="fa fa-clock-o" aria-hidden="true"></i> 40 минут</span>
+                        </div>
+                    </article>
+                    <article class="klyuch-lesson-card">
+                        <span class="klyuch-lesson-card__accent" aria-hidden="true"></span>
+                        <h3 class="klyuch-lesson-card__title">Родителю</h3>
+                        <p class="klyuch-lesson-card__text">Что получилось и что закрепить дома — короткое ДЗ с проверкой.</p>
+                        <div class="klyuch-lesson-card__meta">
+                            <span class="klyuch-lesson-meta-pill"><i class="fa fa-clock-o" aria-hidden="true"></i> 10 минут</span>
+                        </div>
+                    </article>
+                    <article class="klyuch-lesson-card">
+                        <span class="klyuch-lesson-card__accent" aria-hidden="true"></span>
+                        <h3 class="klyuch-lesson-card__title">Диагностика</h3>
+                        <p class="klyuch-lesson-card__text">Первая встреча — 1&nbsp;199&nbsp;₽, 60 минут: знакомство, задания по возрасту и разговор с вами о плане.</p>
+                        <div class="klyuch-lesson-card__meta">
+                            <span class="klyuch-lesson-meta-pill"><i class="fa fa-clock-o" aria-hidden="true"></i> 60 минут</span>
+                            <span class="klyuch-lesson-meta-pill"><i class="fa fa-tag" aria-hidden="true"></i> 1&nbsp;199&nbsp;₽</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="klyuch-reviews-col klyuch-reviews-col--parents">
+                <div class="section-title klyuch-reviews-heading">
+                    <h3>Отзывы <span>родителей</span></h3>
+                </div>
+                <div class="klyuch-review-widget">
+                    <div class="klyuch-review-card klyuch-review-card--stack">
+                        <div class="klyuch-review-stack">
+                            <article class="klyuch-review-item">
+                                <div class="klyuch-review-item__head">
+                                    <div class="klyuch-review-author klyuch-review-author--top">
+                                        <span class="klyuch-review-avatar" aria-hidden="true">Л</span>
+                                        <span class="klyuch-review-author__text">
+                                            <span class="klyuch-review-name">Лидия Войник</span>
+                                            <span class="klyuch-review-role">Мама ученицы</span>
+                                        </span>
+                                    </div>
+                                    <div class="klyuch-review-stars" aria-label="Оценка: 5 из 5">
+                                        <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p class="klyuch-review-text">Моя дочка успешно справляется с русским языком и чтением. Я очень довольна, особенно когда дочка показывает школьные тетради, а там чисто и без ошибок.</p>
+                            </article>
+                            <article class="klyuch-review-item">
+                                <div class="klyuch-review-item__head">
+                                    <div class="klyuch-review-author klyuch-review-author--top">
+                                        <span class="klyuch-review-avatar" aria-hidden="true">М</span>
+                                        <span class="klyuch-review-author__text">
+                                            <span class="klyuch-review-name">Мама Маруси</span>
+                                            <span class="klyuch-review-role">Мама ученицы</span>
+                                        </span>
+                                    </div>
+                                    <div class="klyuch-review-stars" aria-label="Оценка: 5 из 5">
+                                        <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p class="klyuch-review-text">Особенно хочется отметить индивидуальный подход к обучению. Занятия проходили в увлекательной игровой форме, что помогло сохранить интерес Маруси и мотивацию к учёбе.</p>
+                            </article>
+                            <article class="klyuch-review-item">
+                                <div class="klyuch-review-item__head">
+                                    <div class="klyuch-review-author klyuch-review-author--top">
+                                        <span class="klyuch-review-avatar" aria-hidden="true">Л</span>
+                                        <span class="klyuch-review-author__text">
+                                            <span class="klyuch-review-name">Лилия</span>
+                                            <span class="klyuch-review-role">Мама ученицы</span>
+                                        </span>
+                                    </div>
+                                    <div class="klyuch-review-stars" aria-label="Оценка: 5 из 5">
+                                        <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p class="klyuch-review-text">Нашла общий язык с дочкой с первого занятия. Обратная связь очень подробная после каждого занятия — для меня, как для родителя, это очень важно.</p>
+                            </article>
+                            <article class="klyuch-review-item">
+                                <div class="klyuch-review-item__head">
+                                    <div class="klyuch-review-author klyuch-review-author--top">
+                                        <span class="klyuch-review-avatar" aria-hidden="true">Е</span>
+                                        <span class="klyuch-review-author__text">
+                                            <span class="klyuch-review-name">Елена</span>
+                                            <span class="klyuch-review-role">Мама ученицы</span>
+                                        </span>
+                                    </div>
+                                    <div class="klyuch-review-stars" aria-label="Оценка: 5 из 5">
+                                        <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p class="klyuch-review-text">Сыну стало спокойнее перед контрольными, читает увереннее. Уже после нескольких занятий вижу прогресс — рекомендую школу знакомым родителям.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="klyuch-section-wave klyuch-section-wave--to-mint" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+        <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#F3FBF9"></path>
+        <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+</div>
+
+<section class="shop" id="pricing">
+    <div class="container">
+        <div class="section-title center pb-60">
+            <h2><span>Направления</span></h2>
+        </div>
+
+
+        <div class="team-list row">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="item wow fadeIn" data-wow-duration="2s" data-wow-delay="0.5s" data-wow-offset="0" style="visibility: visible; animation-duration: 2s; animation-delay: 0.5s; animation-name: fadeIn;">
+                    <figure class="img-holder">
+                        <a href="#"><span class="blur-frame blur-frame--pricing"><img class="blur-frame__bg" src="images/full/photos/lesson-whiteboard.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="blur-frame__img" src="images/full/photos/lesson-whiteboard.jpg" alt="Школа «Ключик»" width="768" height="1024" loading="lazy" decoding="async"></span></a>
+                    </figure>
+                    <div class="content">
+                        <div class="klyuch-pricing-card-text">
+                            <h2><a href="#signup">Диагностика уровня</a></h2>
+                            <p class="klyuch-pricing-desc">Одна встреча · 60 минут</p>
+                        </div>
+                        <div class="klyuch-pricing-rule" aria-hidden="true"></div>
+                        <div class="klyuch-pricing-action-row">
+                            <p class="klyuch-pricing-price"><span class="klyuch-pricing-amount">1 199 ₽</span></p>
+                            <a href="#signup" class="klyuch-pricing-choose">Выбрать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="item wow fadeIn" data-wow-duration="2s" data-wow-delay="0.5s" data-wow-offset="0" style="visibility: visible; animation-duration: 2s; animation-delay: 0.5s; animation-name: fadeIn;">
+                    <figure class="img-holder">
+                        <a href="#"><span class="blur-frame blur-frame--pricing"><img class="blur-frame__bg" src="images/full/photos/kids-autumn-whiteboard.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="blur-frame__img" src="images/full/photos/kids-autumn-whiteboard.jpg" alt="Школа «Ключик»" width="1024" height="768" loading="lazy" decoding="async"></span></a>
+                    </figure>
+                    <div class="content">
+                        <div class="klyuch-pricing-card-text">
+                            <h2><a href="#signup">Индивидуальные занятия</a></h2>
+                            <p class="klyuch-pricing-desc">60 минут · онлайн или очно</p>
+                        </div>
+                        <div class="klyuch-pricing-rule" aria-hidden="true"></div>
+                        <div class="klyuch-pricing-action-row">
+                            <p class="klyuch-pricing-price"><span class="klyuch-pricing-amount">1 199 ₽</span><span class="klyuch-pricing-per">/ занятие</span></p>
+                            <a href="#signup" class="klyuch-pricing-choose">Выбрать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="item wow fadeIn" data-wow-duration="2s" data-wow-delay="0.5s" data-wow-offset="0" style="visibility: visible; animation-duration: 2s; animation-delay: 0.5s; animation-name: fadeIn;">
+                    <figure class="img-holder">
+                        <a href="#"><span class="blur-frame blur-frame--pricing"><img class="blur-frame__bg" src="images/full/photos/graduation-diplomas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="blur-frame__img" src="images/full/photos/graduation-diplomas.jpg" alt="Школа «Ключик»" width="1024" height="768" loading="lazy" decoding="async"></span></a>
+                    </figure>
+                    <div class="content">
+                        <div class="klyuch-pricing-card-text">
+                            <h2><a href="#signup">4 занятия</a></h2>
+                            <p class="klyuch-pricing-desc">Пакет · выгоднее разовых</p>
+                        </div>
+                        <div class="klyuch-pricing-rule" aria-hidden="true"></div>
+                        <div class="klyuch-pricing-action-row">
+                            <p class="klyuch-pricing-price"><span class="klyuch-pricing-amount">3 999 ₽</span></p>
+                            <a href="#signup" class="klyuch-pricing-choose">Выбрать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="item wow fadeIn" data-wow-duration="2s" data-wow-delay="0.5s" data-wow-offset="0" style="visibility: visible; animation-duration: 2s; animation-delay: 0.5s; animation-name: fadeIn;">
+                    <figure class="img-holder">
+                        <a href="#"><span class="blur-frame blur-frame--pricing"><img class="blur-frame__bg" src="images/full/photos/kids-play.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="blur-frame__img" src="images/full/photos/kids-play.jpg" alt="Школа «Ключик»" width="768" height="1024" loading="lazy" decoding="async"></span></a>
+                    </figure>
+                    <div class="content">
+                        <div class="klyuch-pricing-card-text">
+                            <h2><a href="#signup">8 занятий</a></h2>
+                            <p class="klyuch-pricing-desc">Пакет · 1–2 раза в неделю</p>
+                        </div>
+                        <div class="klyuch-pricing-rule" aria-hidden="true"></div>
+                        <div class="klyuch-pricing-action-row">
+                            <p class="klyuch-pricing-price"><span class="klyuch-pricing-amount">6 999 ₽</span></p>
+                            <a href="#signup" class="klyuch-pricing-choose">Выбрать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+</section>
+
+<div class="klyuch-section-wave klyuch-section-wave--to-white" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+        <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#FFFFFF"></path>
+        <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+</div>
+
+<!-- t231u / t234u: карточка записи перед «Контакты и вопросы» -->
+<section class="klyuch-signup-section" id="signup">
+    <div class="container">
+        <div class="section-title center klyuch-signup-section__head">
+            <h2><span>Запись</span></h2>
+        </div>
+        <div class="klyuch-signup-card">
+            <div class="klyuch-signup-card__left">
+                <p class="klyuch-signup-card__pill">Первая встреча · 60 минут · 1&nbsp;199&nbsp;₽</p>
+                <h3 class="klyuch-signup-card__title">Запись на диагностику</h3>
+                <p class="klyuch-signup-card__desc">Познакомимся с ребёнком, мягко посмотрим уровень и составим понятный план без оценки «на двойку».</p>
+                <p class="klyuch-signup-card__direct">Или напишите / позвоните напрямую:</p>
+                <div class="klyuch-signup-card__contacts">
+                    <a class="klyuch-signup-card__contact-btn" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener noreferrer"><i class="fa fa-paper-plane" aria-hidden="true"></i> Telegram</a>
+                    <a class="klyuch-signup-card__contact-btn" href="tel:+79030436763"><i class="fa fa-phone" aria-hidden="true"></i> +7 (903) 043-67-63</a>
+                </div>
+            </div>
+            <div class="klyuch-signup-card__right">
+                <form class="klyuch-signup-form" id="klyuch-signup-form" novalidate>
+                    <div class="klyuch-signup-form__fields">
+                        <label class="klyuch-signup-field">
+                            <span class="klyuch-signup-field__label">Ваше имя</span>
+                            <input class="klyuch-signup-field__input" type="text" name="parent_name" autocomplete="name" placeholder="Например, Анна" required>
+                        </label>
+                        <label class="klyuch-signup-field">
+                            <span class="klyuch-signup-field__label">Телефон или Telegram</span>
+                            <input class="klyuch-signup-field__input" type="text" name="contact" autocomplete="tel" placeholder="+7 (900) 000-00-00 или @ник" required>
+                        </label>
+                    </div>
+                    <p class="klyuch-signup-form__error" id="klyuch-signup-contact-error" role="alert" hidden></p>
+                    <fieldset class="klyuch-signup-fieldset">
+                        <legend class="klyuch-signup-fieldset__legend">Возраст ребёнка</legend>
+                        <div class="klyuch-signup-chips" role="radiogroup" aria-label="Возраст ребёнка">
+                            <label class="klyuch-signup-chip"><input type="radio" name="child_age" value="5–6 лет" checked><span class="klyuch-signup-chip__text">5–6 лет</span></label>
+                            <label class="klyuch-signup-chip"><input type="radio" name="child_age" value="7–8 лет"><span class="klyuch-signup-chip__text">7–8 лет</span></label>
+                            <label class="klyuch-signup-chip"><input type="radio" name="child_age" value="9–11 лет"><span class="klyuch-signup-chip__text">9–11 лет</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="klyuch-signup-fieldset">
+                        <legend class="klyuch-signup-fieldset__legend">Формат</legend>
+                        <div class="klyuch-signup-chips" role="radiogroup" aria-label="Формат занятий">
+                            <label class="klyuch-signup-chip"><input type="radio" name="format" value="Очно в НН" checked><span class="klyuch-signup-chip__text">Очно в НН</span></label>
+                            <label class="klyuch-signup-chip"><input type="radio" name="format" value="Онлайн"><span class="klyuch-signup-chip__text">Онлайн</span></label>
+                        </div>
+                    </fieldset>
+                    <button class="klyuch-signup-form__submit" type="submit">Записаться на диагностику →</button>
+                    <p class="klyuch-signup-form__legal">Нажимая кнопку, вы соглашаетесь с <button type="button" class="klyuch-legal-link" data-legal-id="privacy">политикой конфиденциальности</button></p>
+                </form>
+                <div class="klyuch-signup-confirm" id="klyuch-signup-confirm" hidden>
+                    <h3 class="klyuch-signup-confirm__title">Заявка собрана</h3>
+                    <p class="klyuch-signup-confirm__text">Откроется Telegram с готовым текстом — останется нажать «Отправить».</p>
+                    <a class="klyuch-signup-confirm__tg" id="klyuch-signup-confirm-tg" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener noreferrer">Открыть Telegram →</a>
+                    <button class="klyuch-signup-confirm__back" type="button" id="klyuch-signup-confirm-back">Изменить данные</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="klyuch-section-wave klyuch-section-wave--to-mint" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+        <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#F3FBF9"></path>
+        <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+</div>
+
+<section class="klyuch-contacts-block" id="contacts">
+    <div class="container">
+        <div class="section-title center pb-40">
+            <h2>Контакты и <span>вопросы</span></h2>
+        </div>
+        <div class="row klyuch-contacts-grid">
+            <div class="col-md-6 col-sm-12 klyuch-contacts-faq-col">
+                <div class="klyuch-faq">
+                    <details open>
+                        <summary>Как записаться?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Напишите Ирине в Telegram, позвоните <span class="klyuch-faq-phone">+7 (903) 043-67-63</span> или нажмите «Запись» на этой странице.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Сколько длится занятие?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Диагностика и каждое занятие — 60 минут.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Сколько стоит?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Первая встреча и разовое занятие — 1&nbsp;199&nbsp;₽; 4 занятия — 3&nbsp;999&nbsp;₽; 8 — 6&nbsp;999&nbsp;₽.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Онлайн или очно?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Онлайн по России; очно — Н. Новгород, Приокский район, ул. 40 лет Победы, 10 — по записи после диагностики.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Формат занятий?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Индивидуально: один педагог — один ребёнок. Занятия ведёт Ирина Васильевна Елсукова.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Нужна ли подготовка «с нуля»?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Нет. Важны возраст, ваш запрос и настроение ребёнка. Подберём темп на первой встрече.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Как часто бывают занятия?</summary>
+                        <div class="klyuch-faq-answer"><div class="klyuch-faq-answer-inner"><p>Обычно 1–2 раза в неделю — ритм подберём на диагностике, чтобы ребёнок успевал отдыхать и закреплять материал дома.</p></div></div>
+                    </details>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12 klyuch-contacts-side-col">
+                <div class="klyuch-contact-panel">
+                    <div class="klyuch-map-square">
+                        <iframe title="Школа «Ключик» на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?ll=43.948060%2C56.223750&z=16&pt=43.948060%2C56.223750&l=map&lang=ru_RU" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="klyuch-contact-lines">
+                        <p class="klyuch-contact-row-main"><a href="tel:+79030436763">+7 (903) 043-67-63</a><span class="klyuch-contact-sep">·</span><a href="mailto:irina.elsukova.68@mail.ru">irina.elsukova.68@mail.ru</a></p>
+                        <p class="klyuch-contact-row-addr">Нижний Новгород, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="klyuch-section-wave klyuch-section-wave--to-white klyuch-contacts-footer-wave" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 44" preserveAspectRatio="none" role="presentation">
+            <path d="M0,26 C360,4 1080,44 1440,18 L1440,44 L0,44 Z" fill="#FFFFFF"></path>
+            <path class="klyuch-section-wave__curve" d="M0,26 C360,4 1080,44 1440,18" fill="none" stroke="#CBE9E1" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+    </div>
+    <footer class="klyuch-site-footer">
+        <nav class="klyuch-legal-links" aria-label="Юридические документы">
+            <button type="button" class="klyuch-legal-link" data-legal-id="user-agreement">Пользовательское соглашение</button>
+            <span class="klyuch-legal-sep" aria-hidden="true">·</span>
+            <button type="button" class="klyuch-legal-link" data-legal-id="privacy">Политика конфиденциальности</button>
+            <span class="klyuch-legal-sep" aria-hidden="true">·</span>
+            <button type="button" class="klyuch-legal-link" data-legal-id="offer">Публичная оферта</button>
+        </nav>
+        <p class="klyuch-copy-line">© 2026 «Ключик» · ИНН 526322736642</p>
+    </footer>
+</section>
+
+<div class="klyuch-legal-sources" hidden aria-hidden="true">
+    <article id="legal-user-agreement" data-title="Пользовательское соглашение">
+        <h3>1. Общие положения</h3>
+        <p>Настоящее Пользовательское соглашение регулирует использование сайта школы «Ключик» (далее — Сайт). Используя Сайт, вы подтверждаете согласие с условиями ниже. Если вы не согласны — пожалуйста, не пользуйтесь материалами и формами Сайта.</p>
+        <h3>2. Условия использования и записи</h3>
+        <p>Сайт носит информационный характер: описание услуг по подготовке к школе, чтению и почерку для детей 5–11 лет, запись на диагностику и консультации. Администратор Сайта: индивидуальный предприниматель / самозанятый педагог Елсукова Ирина Васильевна, ИНН 526322736642, Нижний Новгород, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10; телефон <a href="tel:+79030436763">+7 (903) 043-67-63</a>, e-mail <a href="mailto:irina.elsukova.68@mail.ru">irina.elsukova.68@mail.ru</a>.</p>
+        <p>Пользователь обязуется предоставлять достоверные контактные данные при записи, не распространять вредоносное ПО, не предпринимать действий, нарушающих работу Сайта. Материалы Сайта (тексты, изображения, логотип) защищены законом; копирование без согласия правообладателя не допускается.</p>
+        <h3>3. Изменения и связь</h3>
+        <p>Администратор вправе обновлять Сайт и текст соглашения без предварительного уведомления. Актуальная версия доступна в подвале Сайта. По вопросам услуг и записи обращайтесь по указанным контактам.</p>
+        <div class="klyuch-legal-requisites">
+            <p class="klyuch-legal-requisites__title">Реквизиты</p>
+            <p>Елсукова Ирина Васильевна<br>ИНН 526322736642<br>603087, г.&nbsp;Нижний&nbsp;Новгород, Приокский район, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10<br>Тел.: <a href="tel:+79030436763">+7 (903) 043-67-63</a></p>
+        </div>
+    </article>
+    <article id="legal-privacy" data-title="Политика конфиденциальности">
+        <h3>1. Общие положения</h3>
+        <p>Политика конфиденциальности школы «Ключик» описывает, какие данные мы можем получить при обращении через Сайт (имя, телефон, ссылка на Telegram, текст сообщения) и как их используем.</p>
+        <h3>2. Оператор персональных данных</h3>
+        <p>Оператор персональных данных: Елсукова Ирина Васильевна, школа «Ключик», ИНН 526322736642, адрес: 603087, г.&nbsp;Нижний&nbsp;Новгород, Приокский район, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10. Контакты: <a href="tel:+79030436763">+7 (903) 043-67-63</a>, <a href="mailto:irina.elsukova.68@mail.ru">irina.elsukova.68@mail.ru</a>.</p>
+        <h3>3. Обработка и передача данных</h3>
+        <p>Данные обрабатываются для связи с вами, записи на диагностику и занятия, информирования об услугах. Передача третьим лицам возможна только в случаях, предусмотренных законом РФ, либо с вашего согласия (например, мессенджеры и почтовые сервисы для доставки сообщений).</p>
+        <h3>4. Права пользователя</h3>
+        <p>Вы можете запросить уточнение, обновление или удаление контактных данных, написав на e-mail оператора. Используя формы и ссылки на Сайте, вы даёте согласие на обработку указанных данных в объёме, необходимом для ответа и оказания услуг.</p>
+        <div class="klyuch-legal-requisites">
+            <p class="klyuch-legal-requisites__title">Реквизиты</p>
+            <p>Елсукова Ирина Васильевна<br>ИНН 526322736642<br>603087, г.&nbsp;Нижний&nbsp;Новгород, Приокский район, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10<br>Тел.: <a href="tel:+79030436763">+7 (903) 043-67-63</a></p>
+        </div>
+    </article>
+    <article id="legal-offer" data-title="Публичная оферта">
+        <h3>1. Предмет оферты</h3>
+        <p>Настоящий документ является публичной офертой школы «Ключик» на оказание образовательно-консультационных услуг (подготовка к школе, чтение, почерк, поддержка учебных навыков для детей 5–11 лет) в очном и онлайн-формате.</p>
+        <h3>2. Исполнитель и стоимость</h3>
+        <p>Исполнитель: Елсукова Ирина Васильевна, ИНН 526322736642. Место оказания очных услуг: г.&nbsp;Нижний&nbsp;Новгород, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10. Запись и оплата согласовываются индивидуально; актуальные цены указаны на Сайте (в т.&nbsp;ч. диагностика 60&nbsp;минут — 1&nbsp;199&nbsp;₽, пакеты занятий по прайсу).</p>
+        <h3>3. Акцепт оферты</h3>
+        <p>Акцепт оферты — запись через Telegram, телефон <a href="tel:+79030436763">+7 (903) 043-67-63</a> или иные способы, указанные на Сайте, и подтверждение времени занятия Исполнителем. Услуга считается заказанной после согласования даты, формата (очно/онлайн) и стоимости.</p>
+        <h3>4. Перенос и изменение цен</h3>
+        <p>Перенос или отмена занятия возможны по согласованию сторон не позднее чем за 24 часа до назначенного времени, если иное не оговорено при записи. Исполнитель вправе изменить стоимость услуг на Сайте; для уже согласованных занятий применяется цена на момент подтверждения записи.</p>
+        <div class="klyuch-legal-requisites">
+            <p class="klyuch-legal-requisites__title">Реквизиты</p>
+            <p>Елсукова Ирина Васильевна<br>ИНН 526322736642<br>603087, г.&nbsp;Нижний&nbsp;Новгород, Приокский район, ул.&nbsp;40&nbsp;лет&nbsp;Победы,&nbsp;10<br>Тел.: <a href="tel:+79030436763">+7 (903) 043-67-63</a></p>
+        </div>
+    </article>
+</div>
+
+<div class="klyuch-legal-modal" id="klyuch-legal-modal" hidden aria-hidden="true">
+    <div class="klyuch-legal-modal__backdrop" data-legal-close tabindex="-1"></div>
+    <div class="klyuch-legal-modal__card" role="dialog" aria-modal="true" aria-labelledby="klyuch-legal-modal-title">
+        <header class="klyuch-legal-modal__header">
+            <div class="klyuch-legal-modal__head">
+                <p class="klyuch-legal-modal__badge">ДОКУМЕНТ · ШКОЛА «КЛЮЧИК»</p>
+                <h2 class="klyuch-legal-modal__title" id="klyuch-legal-modal-title"></h2>
+            </div>
+            <button type="button" class="klyuch-legal-modal__close" data-legal-close aria-label="Закрыть"><span aria-hidden="true">&times;</span></button>
+        </header>
+        <div class="klyuch-legal-modal__body" tabindex="0"></div>
+        <footer class="klyuch-legal-modal__footer">
+            <p class="klyuch-legal-modal__edition">Актуальная редакция · 2026</p>
+            <button type="button" class="klyuch-legal-modal__ok" data-legal-close>Понятно, закрыть</button>
+        </footer>
+    </div>
+</div>
+
+<!-- t241u: кастомный лайтбокс галереи «Занятия и праздники» -->
+<div class="klyuch-gallery-lightbox" id="klyuch-gallery-lightbox" hidden aria-hidden="true">
+    <div class="klyuch-gallery-lightbox__backdrop" data-klyuch-gallery-close tabindex="-1"></div>
+    <div class="klyuch-gallery-lightbox__card" role="dialog" aria-modal="true" aria-labelledby="klyuch-gallery-lightbox-title">
+        <div class="klyuch-gallery-lightbox__header">
+            <div class="klyuch-gallery-lightbox__heading">
+                <h2 class="klyuch-gallery-lightbox__title" id="klyuch-gallery-lightbox-title"></h2>
+                <p class="klyuch-gallery-lightbox__counter" aria-live="polite"></p>
+            </div>
+            <button type="button" class="klyuch-gallery-lightbox__close" data-klyuch-gallery-close aria-label="Закрыть">
+                <span aria-hidden="true">&times;</span>
             </button>
-          </div>
-          <p class="hero__sticker hero__sticker--below">Основатель «Ключика»</p>
-          <p class="hero__video-hint" id="hero-video-hint">Нажмите лапку — откроется видео</p>
         </div>
-      </div>
-    </section>
-
-    <section class="pain pain--scene" id="for-parents">
-      <div class="wrap pain__wrap">
-        <p class="section-eyebrow">Знакомо?</p>
-        <h2 class="title-fun">С чем к нам приходят</h2>
-        <p class="section-lead pain__lead">Работаем спокойно, без давления.</p>
-        <div class="pain__mosaic">
-          <article class="bubble-card pain-card pain-card--1">
-            <span class="bubble-card__icon" aria-hidden="true">😰</span>
-            <h3>Боится школы</h3>
-            <p>Тревожится перед 1 классом и новыми заданиями.</p>
-          </article>
-         <article class="bubble-card pain-card pain-card--2">
-            <span class="bubble-card__icon" aria-hidden="true">😢</span>
-            <h3>Домашка даётся тяжело</h3>
-            <p>Чтение или письмо каждый вечер заканчиваются спором.</p>
-          </article>
-          <div class="pain__hub">
-            <img class="pain__hub-photo" src="assets/photos/irina-portrait-orange.jpg" alt="" width="160" height="160" decoding="async" />
-            <p class="pain__hub-sub">Ирина</p>
-          </div>
-          <article class="bubble-card pain-card pain-card--3">
-           <span class="bubble-card__icon" aria-hidden="true">✏️</span>
-            <h3>Ошибки в тетради</h3>
-            <p>Учитель недоволен, ребёнок не хочет пробовать снова.</p>
-          </article>
-          <article class="bubble-card pain-card pain-card--4">
-            <span class="bubble-card__icon" aria-hidden="true">🌟</span>
-            <h3>Умный, но быстро устаёт</h3>
-            <p>Соображает быстро, но за столом устаёт и отвлекается.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about about--spokes about--early" id="school">
-      <div class="wrap">
-        <p class="section-eyebrow">О школе</p>
-        <h2 class="title-fun">Учим в игре и в темпе ребёнка</h2>
-        <div class="about__mosaic about__mosaic--three">
-          <div class="about__tile about__tile--intro">
-            <h3 class="about__tile-heading">С чем помогаем</h3>
-            <p>Подготовка к школе, чтение, почерк, поддержка 1–4 класса.</p>
-          </div>
-          <div class="about__tile about__format">
-            <h3 class="about__format-title">Формат</h3>
-            <div class="format-flow">
-              <p class="format-flow__main">Один педагог — один ребёнок</p>
-              <span class="format-flow__arrow" aria-hidden="true">↓</span>
-              <p class="format-flow__split">очно · Приокский район, Н.&nbsp;Новгород</p>
+        <div class="klyuch-gallery-lightbox__stage">
+            <button type="button" class="klyuch-gallery-lightbox__nav klyuch-gallery-lightbox__nav--prev" data-klyuch-gallery-prev aria-label="Предыдущее фото">
+                <span class="klyuch-gallery-lightbox__nav-icon" aria-hidden="true"></span>
+            </button>
+            <div class="klyuch-gallery-lightbox__frame blur-frame blur-frame--lightbox" data-blur-frame-mode="auto">
+                <img class="blur-frame__bg klyuch-gallery-lightbox__bg" alt="" aria-hidden="true" decoding="async">
+                <img class="blur-frame__img klyuch-gallery-lightbox__img" alt="" decoding="async">
+                <span class="klyuch-photos-gallery__caption-pill klyuch-gallery-lightbox__caption-pill" data-klyuch-gallery-caption-pill></span>
             </div>
-          </div>
-          <div class="about__tile about__quals">
-            <h3 class="about__quals-title">Подход</h3>
-            <p class="about__principle">Сначала понять ребёнка — потом учить.</p>
-          </div>
+            <button type="button" class="klyuch-gallery-lightbox__nav klyuch-gallery-lightbox__nav--next" data-klyuch-gallery-next aria-label="Следующее фото">
+                <span class="klyuch-gallery-lightbox__nav-icon" aria-hidden="true"></span>
+            </button>
         </div>
-      </div>
-    </section>
-
-    <section class="teacher-block" id="teacher">
-      <div class="wrap">
-        <p class="section-eyebrow">О педагоге</p>
-        <h2 class="title-fun">Ирина Васильевна Елсукова</h2>
-        <p class="teacher-block__role">Основатель и директор школы «Ключик». Занятия ведёт сама.</p>
-        <div class="teacher-block__grid">
-          <figure class="teacher-block__photo">
-            <img src="assets/photos/irina-portrait-orange.jpg" alt="Ирина Васильевна Елсукова, основатель школы «Ключик»" width="768" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/placeholder.svg';" />
-            <figcaption class="teacher-block__badge">Основатель и директор</figcaption>
-          </figure>
-          <div class="teacher-block__text">
-            <ul class="who-scheme" aria-label="Кто она">
-              <li><span class="who-scheme__icon" aria-hidden="true">🎓</span><strong>Учитель русского языка и литературы</strong><span>диплом НГПУ</span></li>
-              <li><span class="who-scheme__icon" aria-hidden="true">🧒</span><strong>Дети 5–11 лет</strong><span>подготовка, чтение, почерк, 1–4 класс</span></li>
-              <li><span class="who-scheme__icon" aria-hidden="true">🔑</span><strong>Игра вместо зубрёжки</strong><span>обратная связь после каждого занятия</span></li>
-            </ul>
-            <p class="teacher-block__cred-line">Благодарности Правительства НО и Минобраза. Кубики Зайцева, нейропедагогика, кинезиомячи. <a href="#docs">Все документы ↓</a></p>
-          </div>
-        </div>
-
-        <h3 class="teacher-block__sub" id="docs">Дипломы и сертификаты</h3>
-        <p class="section-lead section-lead--tight">Диплом НГПУ. Остальные документы — по кнопке.</p>
-        <div class="proof-daisies proof-daisies--inline"><div class="daisy-gallery daisy-gallery--docs" id="credentials-grid" aria-label="Дипломы и сертификаты"></div></div>
-      </div>
-    </section>
-
-    <section class="programs programs--path programs--top" id="directions">
-      <div class="wrap">
-        <p class="section-eyebrow">Направления</p>
-        <h2 class="title-fun">С чем поможем ребёнку</h2>
-        <p class="section-lead section-lead--tight">Четыре направления — под возраст и запрос.</p>
-        <div id="programs-grid"></div>
-     </div>
-    </section>
-
-    <section class="info-block" id="lesson">
-      <div class="wrap">
-        <p class="section-eyebrow">Формат</p>
-        <h2 class="title-fun">Как проходит занятие</h2>
-        <p class="section-lead section-lead--tight">60 минут. Домашнее задание короткое, с проверкой.</p>
-        <ol class="lesson-flow">
-          <li class="reveal-on-scroll"><strong>10 мин</strong> — контакт: ребёнок понимает, что его не ругают за ошибки.</li>
-          <li class="reveal-on-scroll"><strong>40 мин</strong> — игра, задания, движение — столько, сколько держит внимание.</li>
-          <li class="reveal-on-scroll"><strong>10 мин</strong> — вам: что получилось и что закрепить дома.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="info-block info-block--diag" id="diagnostic">
-      <div class="wrap">
-        <p class="section-eyebrow">Первая встреча</p>
-        <h2 class="title-fun">Что будет на диагностике</h2>
-        <p class="section-lead section-lead--tight">Не экзамен: знакомимся и смотрим уровень. Потом — понятный план.</p>
-        <ol class="lesson-flow lesson-flow--diag">
-          <li><strong>Контакт</strong> — спокойно включаемся, без оценки «на двойку».</li>
-          <li><strong>Задания по возрасту</strong> — чтение, письмо или подготовка к школе.</li>
-          <li><strong>Разговор с вами</strong> — что получается, где пробел, с чего начать.</li>
-        </ol>
-        <p class="reviews__hint"><span class="price-lock">1&nbsp;199&nbsp;₽</span> · 60 минут. Бумажный отчёт не готовим.</p>
-      </div>
-    </section>
-
-    <section class="proof-daisies" id="photos">
-      <div class="wrap">
-        <p class="section-eyebrow">Фото и видео</p>
-        <h2 class="title-fun">Занятия и праздники</h2>
-        <p class="section-lead section-lead--tight">Нажмите на фото — откроется крупно.</p>
-        <div class="daisy-gallery" id="photo-gallery" aria-label="Фото с занятий"></div>
-        <div class="photo-thumbs" id="photo-thumbs" hidden aria-hidden="true"></div>
-        <div class="video-block__grid" id="video-host"></div>
-      </div>
-    </section>
-
-    <section class="reviews reviews--wall" id="reviews">
-      <div class="wrap">
-        <p class="section-eyebrow">Отзывы</p>
-        <h2 class="title-fun">Что говорят родители</h2>
-        <p class="section-lead section-lead--tight" id="reviews-intro">Отзывы родителей. Полный текст — «Читать оригинал».</p>
-        <div class="reviews-showcase" id="reviews-showcase"></div>
-        <p class="reviews__hint reviews__footer">
-          <a href="https://t.me/klushikkk" id="reviews-channel-link" class="reviews__channel" target="_blank" rel="noopener">Все отзывы в канале →</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="info-block info-block--mint" id="results">
-      <div class="wrap">
-        <p class="section-eyebrow">Сроки</p>
-        <h2 class="title-fun">Чего ждать по срокам</h2>
-        <p class="section-lead section-lead--tight">Ориентиры при регулярных занятиях. Темп у всех разный.</p>
-        <div class="results-grid">
-          <article class="result-card reveal-on-scroll">
-            <span class="result-card__sticker" aria-hidden="true">1 мес</span>
-            <h3>Через месяц</h3>
-            <p>Меньше сопротивления занятиям. Вам понятнее, где пробелы.</p>
-          </article>
-          <article class="result-card reveal-on-scroll">
-            <span class="result-card__sticker" aria-hidden="true">3 мес</span>
-            <h3>Через три месяца</h3>
-            <p>Заметнее навык: чтение, письмо или готовность к школе — по плану.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pricing pricing--tickets" id="pricing">
-      <div class="wrap">
-        <p class="section-eyebrow">Цены</p>
-        <h2 class="title-fun">Стоимость занятий</h2>
-        <p class="section-lead section-lead--tight" id="pricing-lead">Пакеты на 4 и 8 занятий выгоднее разовых.</p>
-        <p class="promo-banner" id="promo-banner" hidden></p>
-        <div class="pricing__grid" id="pricing-grid"></div>
-        <div class="pricing__family-host" id="pricing-family"></div>
-        <div class="pricing__cta">
-          <a class="btn btn--primary btn--shine btn--lg" id="btn-pricing-signup" data-keep-label="1" href="#signup">Записаться на диагностику</a>
-          <p class="reviews__hint" id="pricing-note" hidden></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="signup" id="signup">
-      <div class="wrap signup__grid">
-        <div class="signup__box signup__box--offer">
-          <span class="signup__badge" id="signup-badge"><span class="price-lock">1&nbsp;199&nbsp;₽</span></span>
-          <p class="section-eyebrow section-eyebrow--center">Заявка</p>
-          <h2 class="title-fun">Запись на диагностику</h2>
-          <p id="signup-lead">Имя и телефон или Telegram.</p>
-          <form class="signup-form" id="signup-form" novalidate>
-            <label>
-              <span>Имя родителя</span>
-              <input type="text" name="parent" required autocomplete="name" placeholder="Как к вам обращаться" />
-            </label>
-            <label>
-              <span>Телефон или Telegram</span>
-              <input type="text" name="contact" required autocomplete="tel" placeholder="+7 … или @username" />
-            </label>
-            <label>
-              <span>Возраст ребёнка <small>(необязательно)</small></span>
-              <input type="text" name="age" placeholder="Например, 6 лет" />
-            </label>
-            <label>
-              <span>Запрос <small>(необязательно)</small></span>
-              <select name="topic">
-                <option value="">Выберите…</option>
-                <option>Подготовка к школе</option>
-                <option>Чтение</option>
-                <option>Почерк</option>
-                <option>Дисграфия</option>
-                <option>Репетитор 1–4 класс</option>
-                <option>Другое</option>
-              </select>
-            </label>
-            <label>
-              <span>Формат <small>(необязательно)</small></span>
-              <select name="format">
-                <option value="">Выберите…</option>
-                <option>Онлайн</option>
-                <option>Очно (Н. Новгород)</option>
-                <option>Пока не знаю</option>
-              </select>
-            </label>
-            <label class="signup-consent">
-              <input type="checkbox" name="consent" required />
-              <span>Согласен(-на) с <a href="oferta.html" target="_blank" rel="noopener">офертой</a>, <a href="privacy.html" target="_blank" rel="noopener">политикой персональных данных</a> и <a href="consent.html" target="_blank" rel="noopener">обработкой данных</a></span>
-            </label>
-            <button type="submit" class="btn btn--primary btn--lg" id="signup-submit-btn">Отправить заявку</button>
-            <p class="signup-form__success" id="signup-success" hidden role="status">
-              Заявка отправлена. Ирина свяжется с вами.
-            </p>
-            <p class="signup-form__note" id="form-note" hidden></p>
-          </form>
-          <iframe name="google-form-target" id="google-form-target" class="visually-hidden" title="Отправка заявки"></iframe>
-          <p class="signup__or">Или сразу:</p>
-          <div class="signup__actions">
-            <a class="btn btn--ghost btn--lg" id="btn-contact" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener">Telegram</a>
-            <a class="btn btn--ghost btn--lg" id="btn-phone" href="tel:+79030436763">+7 (903) 043-67-63</a>
-          </div>
-          <p class="signup__phone" id="signup-phone" hidden></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq" id="faq">
-      <div class="wrap faq__wrap">
-        <p class="section-eyebrow">Вопросы</p>
-        <h2 class="title-fun">Частые вопросы</h2>
-        <div class="faq__list" id="faq-list"></div>
-      </div>
-    </section>
-
-    <section class="info-block info-block--contacts" id="contacts">
-      <div class="wrap">
-        <p class="section-eyebrow">Контакты</p>
-        <h2 class="title-fun">Как с нами связаться</h2>
-        <p class="section-lead section-lead--tight">Написать или позвонить Ирине.</p>
-
-        <div class="contact-cartouche" aria-label="Контакты школы Ключик">
-          <div class="contact-cartouche__glow" aria-hidden="true"></div>
-          <div class="contact-cartouche__keyhole" aria-hidden="true">
-            <span class="contact-cartouche__key">🔑</span>
-          </div>
-          <p class="contact-cartouche__eyebrow">Связь с педагогом</p>
-          <div class="contact-cartouche__actions">
-            <a class="contact-pill contact-pill--tg" href="https://t.me/irina_elsukova_0" id="contacts-irina" target="_blank" rel="noopener">
-              <span class="contact-pill__ico" aria-hidden="true">✈️</span>
-              <span class="contact-pill__txt">
-                <strong>Написать Ирине</strong>
-                <small>личный Telegram</small>
-              </span>
-            </a>
-            <a class="contact-pill contact-pill--phone" href="tel:+79030436763" id="contacts-phone">
-              <span class="contact-pill__ico" aria-hidden="true">📞</span>
-              <span class="contact-pill__txt">
-                <strong>Позвонить</strong>
-                <small>+7 (903) 043-67-63</small>
-              </span>
-            </a>
-          </div>
-          <div class="contact-map" id="contacts-place">
-            <div class="contact-map__pin" aria-hidden="true">
-              <span class="contact-map__dot"></span>
-              <span class="contact-map__pulse"></span>
-            </div>
-            <div class="contact-map__roads" aria-hidden="true"></div>
-            <div class="contact-map__copy">
-              <p class="contact-map__city">Н. Новгород · Приокский</p>
-              <p class="contact-map__addr">ул. 40 лет Победы, 10</p>
-              <p class="contact-map__hint">Очно — по записи после диагностики</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-   <div class="daisy-lightbox" id="daisy-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="daisy-lightbox-caption">
-    <button type="button" class="daisy-lightbox__backdrop" id="daisy-lightbox-backdrop" aria-label="Закрыть"></button>
-    <div class="daisy-lightbox__panel">
-      <button type="button" class="daisy-lightbox__close" id="daisy-lightbox-close" aria-label="Закрыть">×</button>
-      <figure class="daisy-lightbox__figure">
-        <img id="daisy-lightbox-img" src="" alt="" decoding="async" />
-        <figcaption id="daisy-lightbox-caption"></figcaption>
-      </figure>
-      <a class="daisy-lightbox__tg btn btn--ghost" id="daisy-lightbox-tg" href="#" target="_blank" rel="noopener" hidden>Открыть пост в Telegram</a>
+        <div class="klyuch-gallery-lightbox__thumbs" role="tablist" aria-label="Миниатюры галереи"></div>
     </div>
-  </div>
+</div>
 
-  <aside class="sticky-cta sticky-cta--hidden" id="sticky-cta" aria-label="Быстрая запись">
-    <a class="sticky-cta__mini" id="sticky-tg" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener" aria-label="Написать Ирине в Telegram">Ирина</a>
-    <a class="btn btn--primary btn--sm sticky-cta__btn" id="sticky-signup" href="#signup">Диагностика</a>
-  </aside>
+        <!-- jQuery js -->
+    <script src="assets/jquery/jquery-1.12.3.min.js"></script>
+    <!-- bootstrap js -->
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <!-- jQuery ui js -->
+    <script src="assets/jquery-ui-1.11.4/jquery-ui.js"></script>
 
-  <footer class="footer">
-    <div class="wrap">
-      <p>© <span id="year"></span> «Ключик» · <span id="footer-name">Ирина Васильевна Елсукова</span></p>
-      <p class="footer__legal" id="footer-legal" hidden></p>
-      <p class="footer__links">
-        <a href="oferta.html">Оферта</a>
-        · <a href="privacy.html">Политика персональных данных</a>
-        · <a href="consent.html">Согласие на обработку</a>
-      </p>
-      <p class="footer__socials">
-        <a id="footer-channel" href="https://t.me/klushikkk" target="_blank" rel="noopener">Канал в Telegram</a>
-        <span id="footer-max-sep" aria-hidden="true" hidden>·</span>
-        <a id="footer-max" href="https://max.ru/channel_klyuchik_nn" target="_blank" rel="noopener" hidden>Канал в Max</a>
-        <a id="footer-site" href="#" hidden>Сайт</a>
-      </p>
-    </div>
-  </footer>
+    <!-- wow js -->
+    <script src="assets/wow.js"></script>
 
-  <script src="site.js?v=site-20261123g" defer></script>
+    <!-- owl carousel js -->
+    <script src="assets/owl.carousel-2/owl.carousel.min.js"></script>              <!-- jquery.bxslider js -->
+    <script src="assets/jquery.bxslider/jquery.bxslider.min.js"></script>
+    <!-- jQuery validation -->
+    <script src="assets/jquery-validation/dist/jquery.validate.min.js"></script>
+    
+    <!-- mixit u -->
+    <script src="assets/jquery.mixitup.min.js"></script>
+    <script src="assets/isotope.pkgd.min.js"></script>
+    <script src="assets/jquery.countdown.min.js"></script>
+    <script src="assets/SmoothScroll.js"></script>
+
+    <!-- revolution slider js -->
+    <script src="assets/revolution/js/jquery.themepunch.tools.min.js"></script>
+    <script src="assets/revolution/js/jquery.themepunch.revolution.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.actions.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.carousel.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.kenburn.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.layeranimation.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.migration.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.navigation.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.parallax.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.slideanims.min.js"></script>
+    <script src="assets/revolution/js/extensions/revolution.extension.video.min.js"></script>
+
+    <script src="assets/Polyglot-Language-Switcher-master/js/jquery.polyglot.language.switcher.js"></script>
+    <script src="assets/fancyapps-fancyBox/source/jquery.fancybox.pack.js"></script>
+    <script src="assets/scrollbar.js"></script>
+    
+    <script src="js/script.js"></script>
+    <script src="js/klyuch-site.js?v=t339u"></script>
+    <script src="https://pultly.ru/widget.js" data-pult-key="pk_0b57916234717bd6c6a98aca" async></script>
+
+
+
+
+
+
+
+
 </body>
 </html>
