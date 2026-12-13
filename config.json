@@ -306,7 +306,7 @@
     "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdFcivciNocJPUNmV6JgTJr3MwJUaqzUr5k4gkdvYgyHMwUNA/viewform",
     "googleFormAction": "https://docs.google.com/forms/d/e/1FAIpQLSdFcivciNocJPUNmV6JgTJr3MwJUaqzUr5k4gkdvYgyHMwUNA/formResponse",
     "submitMode": "google",
-    "intakeUrl": "",
+    "intakeUrl": "https://script.google.com/macros/s/AKfycbx3s0kN8OLbTKJGFEP-HYULoysdE_9_p_B0LF6-CKNQoaReGILNQf0degzCQijh5Nc/exec",
     "intakeUrlNote": "После деплоя Apps Script вставьте сюда URL веб-приложения (заканчивается на /exec). Токен бота Max сюда не писать — только в свойства скрипта. Пока поле пустое, заявка уходит в Google Form на лист «Ответы на форму (1)», чат просит позвонить. Когда URL заполнен, заявка и чат пишутся на лист «Ирина» и отправляются Ирине в Max.",
     "googleFormTopicOptions": [
       "Подготовка к школе",
