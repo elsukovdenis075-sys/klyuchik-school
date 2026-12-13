@@ -111,11 +111,7 @@
       chatOverlapSubmit = false;
       return;
     }
-    var chatEl =
-      document.querySelector("#pultly-widget") ||
-      document.querySelector('[class*="pultly-launcher"]') ||
-      document.querySelector('iframe[src*="pultly.ru"]') ||
-      document.querySelector('[class*="pultly"][style*="fixed"]');
+    var chatEl = document.querySelector("#klyuch-chat");
     if (!chatEl) {
       chatOverlapSubmit = false;
       return;
@@ -456,13 +452,133 @@
     });
   }
 
+  // t344u: заявка пишется в таблицу и, когда задан intakeUrl, уходит Ирине в Max.
+  var GOOGLE_FORM_TOPICS = [
+    "Подготовка к школе",
+    "Чтение",
+    "Почерк",
+    "Дисграфия",
+    "Репетитор 1–4 класс",
+    "Другое",
+  ];
+  var GOOGLE_FORM_FORMATS = ["Онлайн", "Очно (Н. Новгород)", "Пока не знаю"];
+  var leadCfg = {
+    intakeUrl: "",
+    googleFormAction:
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFcivciNocJPUNmV6JgTJr3MwJUaqzUr5k4gkdvYgyHMwUNA/formResponse",
+    entry: {
+      parent: "entry.261816972",
+      contact: "entry.623631849",
+      age: "entry.965604640",
+      topic: "entry.1313191487",
+      format: "entry.1785799249",
+    },
+  };
+
+  var leadConfigReady = Promise.resolve();
+
+  function loadLeadConfig() {
+    if (!window.fetch) return Promise.resolve();
+    return fetch("config.json", { cache: "no-store" })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (cfg) {
+        var forms = cfg && cfg.forms;
+        if (!forms) return;
+        if (forms.intakeUrl) leadCfg.intakeUrl = String(forms.intakeUrl).trim();
+        if (forms.googleFormAction) {
+          leadCfg.googleFormAction = String(forms.googleFormAction).trim();
+        }
+        var ids = forms.googleEntryIds;
+        if (!ids) return;
+        ["parent", "contact", "age", "topic", "format"].forEach(function (key) {
+          if (ids[key]) leadCfg.entry[key] = String(ids[key]).trim();
+        });
+      })
+      .catch(function () {});
+  }
+
+  leadConfigReady = loadLeadConfig();
+
+  function mapSignupFormat(value) {
+    if (value === "Очно в НН") return "Очно (Н. Новгород)";
+    return value || "";
+  }
+
+  function postGoogleForm(payload) {
+    var action = leadCfg.googleFormAction;
+    if (!action) return false;
+    var frame = document.getElementById("klyuch-lead-frame");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.id = "klyuch-lead-frame";
+      frame.name = "klyuch-lead-frame";
+      frame.title = "";
+      frame.setAttribute("aria-hidden", "true");
+      frame.tabIndex = -1;
+      frame.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px;border:0;";
+      document.body.appendChild(frame);
+    }
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = action;
+    form.target = "klyuch-lead-frame";
+    form.acceptCharset = "UTF-8";
+    form.style.display = "none";
+    var topic = GOOGLE_FORM_TOPICS.indexOf(payload.topic) === -1 ? "Другое" : payload.topic;
+    var format = mapSignupFormat(payload.format);
+    if (GOOGLE_FORM_FORMATS.indexOf(format) === -1) format = "Пока не знаю";
+    var fields = {};
+    fields[leadCfg.entry.parent] = payload.parent;
+    fields[leadCfg.entry.contact] = payload.contact;
+    fields[leadCfg.entry.age] = payload.age || "";
+    fields[leadCfg.entry.topic] = topic;
+    fields[leadCfg.entry.format] = format;
+    Object.keys(fields).forEach(function (name) {
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = fields[name];
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(function () {
+      form.remove();
+    }, 4000);
+    return true;
+  }
+
+  function deliverLead(payload) {
+    return leadConfigReady.then(function () {
+      return deliverLeadNow(payload);
+    });
+  }
+
+  function deliverLeadNow(payload) {
+    var url = String(leadCfg.intakeUrl || "").trim();
+    if (url.indexOf("http") === 0 && window.fetch) {
+      return fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload),
+      }).then(function () {
+        return "intake";
+      });
+    }
+    if (payload.kind === "signup" && postGoogleForm(payload)) {
+      return Promise.resolve("form");
+    }
+    return Promise.reject(new Error("unavailable"));
+  }
+
   // t231u: форма записи на диагностику (#signup)
   var signupForm = document.getElementById("klyuch-signup-form");
   var signupConfirm = document.getElementById("klyuch-signup-confirm");
-  var signupConfirmTg = document.getElementById("klyuch-signup-confirm-tg");
   var signupConfirmBack = document.getElementById("klyuch-signup-confirm-back");
   var signupContactError = document.getElementById("klyuch-signup-contact-error");
-  var signupTelegramBase = "https://t.me/irina_elsukova_0";
 
   function signupTrim(s) {
     return (s || "").replace(/\s+/g, " ").trim();
@@ -496,20 +612,6 @@
     return checked ? checked.value : "";
   }
 
-  function buildSignupTelegramMessage(form, contact) {
-    var name = signupTrim(form.parent_name.value);
-    var age = signupRadioValue(form, "child_age");
-    var format = signupRadioValue(form, "format");
-    var lines = [
-      "Здравствуйте! Хочу записать ребёнка на диагностику.",
-      "Имя: " + name,
-      "Контакт: " + contact.display,
-      "Возраст: " + age,
-      "Формат: " + format,
-    ];
-    return lines.join("\n");
-  }
-
   function showSignupContactError(msg) {
     if (!signupContactError) return;
     var contactInput = signupForm && signupForm.contact;
@@ -524,9 +626,8 @@
     }
   }
 
-  function showSignupConfirm(tgHref) {
-    if (!signupForm || !signupConfirm || !signupConfirmTg) return;
-    signupConfirmTg.setAttribute("href", tgHref);
+  function showSignupConfirm() {
+    if (!signupForm || !signupConfirm) return;
     signupForm.hidden = true;
     signupConfirm.hidden = false;
   }
@@ -538,6 +639,7 @@
   }
 
   if (signupForm) {
+    var signupSubmitBtn = signupForm.querySelector(".klyuch-signup-form__submit");
     signupForm.addEventListener("submit", function (e) {
       e.preventDefault();
       showSignupContactError("");
@@ -552,9 +654,25 @@
         signupForm.contact.focus();
         return;
       }
-      var text = buildSignupTelegramMessage(signupForm, contact);
-      var tgHref = signupTelegramBase + "?text=" + encodeURIComponent(text);
-      showSignupConfirm(tgHref);
+      var payload = {
+        kind: "signup",
+        parent: name,
+        contact: contact.display,
+        age: signupRadioValue(signupForm, "child_age"),
+        topic: "Запись на диагностику",
+        format: mapSignupFormat(signupRadioValue(signupForm, "format")),
+      };
+      if (signupSubmitBtn) signupSubmitBtn.disabled = true;
+      deliverLead(payload)
+        .then(function () {
+          showSignupConfirm();
+        })
+        .catch(function () {
+          showSignupContactError("Не получилось отправить. Позвоните +7 (903) 043-67-63.");
+        })
+        .then(function () {
+          if (signupSubmitBtn) signupSubmitBtn.disabled = false;
+        });
     });
 
     signupForm.contact.addEventListener("input", function () {
@@ -566,7 +684,110 @@
 
   if (signupConfirmBack) {
     signupConfirmBack.addEventListener("click", function () {
+      if (signupForm) signupForm.reset();
+      showSignupContactError("");
       hideSignupConfirm();
+    });
+  }
+
+  // t344u: свой чат «Ирина» вместо виджета Pult. Сообщение уходит только на intakeUrl.
+  var chatRoot = document.getElementById("klyuch-chat");
+  var chatPanel = document.getElementById("klyuch-chat-panel");
+  var chatForm = document.getElementById("klyuch-chat-form");
+  var chatOpenBtn = document.getElementById("klyuch-chat-open");
+  var chatCloseBtn = document.getElementById("klyuch-chat-close");
+  var chatError = document.getElementById("klyuch-chat-error");
+  var chatDone = document.getElementById("klyuch-chat-done");
+
+  function setChatError(msg) {
+    if (!chatError) return;
+    if (msg) {
+      chatError.textContent = msg;
+      chatError.hidden = false;
+    } else {
+      chatError.textContent = "";
+      chatError.hidden = true;
+    }
+  }
+
+  function setChatOpen(open) {
+    if (!chatPanel || !chatOpenBtn) return;
+    chatPanel.hidden = !open;
+    chatOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && chatForm && chatForm.visitor_name && !chatForm.hidden) {
+      chatForm.visitor_name.focus();
+    }
+  }
+
+  if (chatRoot && chatForm && chatOpenBtn) {
+    chatOpenBtn.addEventListener("click", function () {
+      setChatOpen(chatPanel.hidden);
+    });
+    if (chatCloseBtn) {
+      chatCloseBtn.addEventListener("click", function () {
+        setChatOpen(false);
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && chatPanel && !chatPanel.hidden) setChatOpen(false);
+    });
+
+    var chatAgain = document.getElementById("klyuch-chat-again");
+    if (chatAgain) {
+      chatAgain.addEventListener("click", function () {
+        chatForm.hidden = false;
+        if (chatDone) chatDone.hidden = true;
+        setChatError("");
+        if (chatForm.visitor_name) chatForm.visitor_name.focus();
+      });
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      setChatError("");
+      var name = signupTrim(chatForm.visitor_name.value);
+      var phoneRaw = signupTrim(chatForm.phone.value);
+      var phoneDigits = phoneRaw.replace(/\D/g, "");
+      var message = String(chatForm.message.value || "").replace(/^\s+|\s+$/g, "");
+      if (!name || name.length < 2) {
+        setChatError("Напишите, как к вам обращаться.");
+        chatForm.visitor_name.focus();
+        return;
+      }
+      if (phoneDigits.length < 10) {
+        setChatError("Укажите телефон: не меньше 10 цифр.");
+        chatForm.phone.focus();
+        return;
+      }
+      if (!message) {
+        setChatError("Напишите сообщение.");
+        chatForm.message.focus();
+        return;
+      }
+      var sendBtn = chatForm.querySelector(".klyuch-chat__send");
+      if (sendBtn) sendBtn.disabled = true;
+      deliverLead({
+        kind: "chat",
+        parent: name,
+        contact: phoneRaw,
+        age: "",
+        topic: message,
+        message: message,
+        format: "Чат",
+      })
+        .then(function () {
+          chatForm.hidden = true;
+          var doneText = document.getElementById("klyuch-chat-done-text");
+          if (doneText) doneText.textContent = "Сообщение отправлено. Ирина ответит.";
+          if (chatDone) chatDone.hidden = false;
+          chatForm.reset();
+        })
+        .catch(function () {
+          setChatError("Сейчас сообщение не отправилось. Позвоните Ирине: +7 (903) 043-67-63.");
+        })
+        .then(function () {
+          if (sendBtn) sendBtn.disabled = false;
+        });
     });
   }
 
