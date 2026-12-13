@@ -282,6 +282,9 @@
     if (MENU_SECTION_IDS.indexOf(id) === -1) return;
     if (!document.getElementById(id)) return;
     e.preventDefault();
+    if (isMobileNavViewport()) {
+      closeMobileNavMenu();
+    }
     lockNavForScroll(id);
     scrollToSectionId(id, "smooth");
   });
@@ -1362,6 +1365,63 @@
       document.fonts.ready.then(scheduleDraw).catch(scheduleDraw);
     } else {
       scheduleDraw();
+    }
+  })();
+
+  // t341u: длинные отзывы — clamp только на телефоне (≤767)
+  (function initReviewReadMore() {
+    var mobileMq = window.matchMedia("(max-width: 767px)");
+
+    function run() {
+      var texts = document.querySelectorAll("#reviews .klyuch-review-text");
+      if (!texts.length) return;
+
+      if (!mobileMq.matches) {
+        texts.forEach(function (p) {
+          p.classList.remove("klyuch-review-text--clampable", "is-expanded");
+          var next = p.nextElementSibling;
+          if (next && next.classList.contains("klyuch-review-read-more")) {
+            next.remove();
+          }
+        });
+        return;
+      }
+
+      function attachIfOverflow(p) {
+        if (p.nextElementSibling && p.nextElementSibling.classList.contains("klyuch-review-read-more")) {
+          return;
+        }
+        if (p.classList.contains("is-expanded")) return;
+        if (p.scrollHeight <= p.clientHeight + 2) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "klyuch-review-read-more";
+        btn.textContent = "Читать полностью";
+        btn.addEventListener("click", function () {
+          var expanded = p.classList.toggle("is-expanded");
+          btn.textContent = expanded ? "Свернуть" : "Читать полностью";
+        });
+        p.insertAdjacentElement("afterend", btn);
+      }
+
+      texts.forEach(function (p) {
+        p.classList.add("klyuch-review-text--clampable");
+      });
+
+      texts.forEach(attachIfOverflow);
+    }
+
+    function schedule() {
+      window.requestAnimationFrame(run);
+    }
+
+    schedule();
+    window.addEventListener("load", schedule);
+    window.addEventListener("resize", schedule);
+    if (mobileMq.addEventListener) {
+      mobileMq.addEventListener("change", schedule);
+    } else if (mobileMq.addListener) {
+      mobileMq.addListener(schedule);
     }
   })();
 
