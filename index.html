@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/klyuch-overrides.css?v=t343u">
+    <link rel="stylesheet" href="css/klyuch-overrides.css?v=t344u">
 
 </head>
 <body class="home-one">
@@ -635,10 +635,9 @@
                     <p class="klyuch-signup-form__legal">Нажимая кнопку, вы соглашаетесь с <button type="button" class="klyuch-legal-link" data-legal-id="privacy">политикой конфиденциальности</button></p>
                 </form>
                 <div class="klyuch-signup-confirm" id="klyuch-signup-confirm" hidden>
-                    <h3 class="klyuch-signup-confirm__title">Заявка собрана</h3>
-                    <p class="klyuch-signup-confirm__text">Откроется Telegram с готовым текстом — останется нажать «Отправить».</p>
-                    <a class="klyuch-signup-confirm__tg" id="klyuch-signup-confirm-tg" href="https://t.me/irina_elsukova_0" target="_blank" rel="noopener noreferrer">Открыть Telegram →</a>
-                    <button class="klyuch-signup-confirm__back" type="button" id="klyuch-signup-confirm-back">Изменить данные</button>
+                    <h3 class="klyuch-signup-confirm__title">Заявка отправлена</h3>
+                    <p class="klyuch-signup-confirm__text" id="klyuch-signup-confirm-text">Ирина получит заявку и свяжется с вами.</p>
+                    <button class="klyuch-signup-confirm__back" type="button" id="klyuch-signup-confirm-back">Отправить ещё одну</button>
                 </div>
             </div>
         </div>
@@ -853,8 +852,36 @@
     <script src="assets/scrollbar.js"></script>
     
     <script src="js/script.js"></script>
-    <script src="js/klyuch-site.js?v=t343u"></script>
-    <script src="https://pultly.ru/widget.js" data-pult-key="pk_0b57916234717bd6c6a98aca" async></script>
+    <div class="klyuch-chat" id="klyuch-chat">
+        <div class="klyuch-chat__panel" id="klyuch-chat-panel" hidden>
+            <div class="klyuch-chat__head">
+                <p class="klyuch-chat__title">Ирина</p>
+                <button type="button" class="klyuch-chat__close" id="klyuch-chat-close" aria-label="Закрыть">×</button>
+            </div>
+            <form id="klyuch-chat-form" novalidate>
+                <label class="klyuch-chat__field">
+                    <span>Ваше имя</span>
+                    <input name="visitor_name" type="text" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться">
+                </label>
+                <label class="klyuch-chat__field">
+                    <span>Телефон</span>
+                    <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 900 000-00-00">
+                </label>
+                <label class="klyuch-chat__field">
+                    <span>Сообщение</span>
+                    <textarea name="message" rows="3" maxlength="1000" placeholder="Напишите Ирине"></textarea>
+                </label>
+                <p class="klyuch-chat__error" id="klyuch-chat-error" role="alert" hidden></p>
+                <button type="submit" class="klyuch-chat__send">Отправить</button>
+            </form>
+                <div class="klyuch-chat__done" id="klyuch-chat-done" hidden>
+                    <p id="klyuch-chat-done-text"></p>
+                    <button type="button" id="klyuch-chat-again">Написать ещё</button>
+                </div>
+        </div>
+        <button type="button" class="klyuch-chat__launcher" id="klyuch-chat-open" aria-expanded="false" aria-controls="klyuch-chat-panel">Ирина</button>
+    </div>
+    <script src="js/klyuch-site.js?v=t344u"></script>
 
 
 
