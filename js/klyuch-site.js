@@ -21,11 +21,18 @@
 
   function getScrollOffset() {
     var header = getHeaderEl();
+    var measured = 0;
     if (header) {
-      var measured = header.getBoundingClientRect().height;
-      if (measured > 0) return Math.ceil(measured);
+      measured = header.getBoundingClientRect().height;
+      if (measured > 0) measured = Math.ceil(measured);
     }
-    return window.matchMedia("(min-width: 992px)").matches ? 140 : 90;
+    if (!measured) {
+      measured = window.matchMedia("(min-width: 992px)").matches ? 140 : 90;
+    }
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      measured += 8;
+    }
+    return measured;
   }
 
   /** Nashville stricky: при прыжке с #hero шапка уходит из потока на ~100px — пересчёт после pin */
@@ -1155,6 +1162,53 @@
   var headerNavCollapse = document.querySelector(
     ".klyuch-header-v206 .klyuch-nav-bar.navbar-collapse"
   );
+
+  // t342u: ≤767 — панель и backdrop прямые потомки body (stacking поверх шапки)
+  (function initNavDrawerPortal() {
+    var drawerMq = window.matchMedia("(max-width: 767px)");
+    var collapseEl = headerNavCollapse;
+    var backdropEl = document.querySelector(".klyuch-nav-drawer-backdrop");
+    if (!collapseEl || !backdropEl) return;
+
+    var collapseAnchor = document.createComment("klyuch-nav-drawer-anchor");
+    var backdropAnchor = document.createComment("klyuch-nav-backdrop-anchor");
+    if (collapseEl.parentNode) {
+      collapseEl.parentNode.insertBefore(collapseAnchor, collapseEl);
+    }
+    if (backdropEl.parentNode) {
+      backdropEl.parentNode.insertBefore(backdropAnchor, backdropEl);
+    }
+    collapseEl.classList.add("klyuch-nav-drawer-panel");
+
+    function restoreNode(el, anchor) {
+      if (!anchor.parentNode || el.parentNode === anchor.parentNode) return;
+      anchor.parentNode.insertBefore(el, anchor.nextSibling);
+    }
+
+    function syncNavDrawerPortal() {
+      if (!drawerMq.matches) {
+        restoreNode(backdropEl, backdropAnchor);
+        restoreNode(collapseEl, collapseAnchor);
+        document.documentElement.classList.remove("klyuch-nav-drawer-portaled");
+        return;
+      }
+      if (backdropEl.parentNode !== document.body) {
+        document.body.appendChild(backdropEl);
+      }
+      if (collapseEl.parentNode !== document.body) {
+        document.body.appendChild(collapseEl);
+      }
+      document.documentElement.classList.add("klyuch-nav-drawer-portaled");
+    }
+
+    syncNavDrawerPortal();
+    if (drawerMq.addEventListener) {
+      drawerMq.addEventListener("change", syncNavDrawerPortal);
+    } else if (drawerMq.addListener) {
+      drawerMq.addListener(syncNavDrawerPortal);
+    }
+    window.addEventListener("load", syncNavDrawerPortal);
+  })();
 
   function setNavMenuOpen(isOpen) {
     document.body.classList.toggle("klyuch-nav-menu-open", !!isOpen);
