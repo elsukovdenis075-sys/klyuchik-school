@@ -174,7 +174,10 @@
     }
   });
 
-  var navList = document.querySelector(".mainmenu-area .navbar-collapse > ul");
+  var navList =
+    document.querySelector("#klyuch-nav-drawer > ul") ||
+    document.querySelector(".klyuch-nav-drawer-panel > ul") ||
+    document.querySelector(".mainmenu-area .navbar-collapse > ul");
   if (!navList) return;
 
   var links = Array.prototype.slice.call(navList.querySelectorAll("a[href^='#']"));

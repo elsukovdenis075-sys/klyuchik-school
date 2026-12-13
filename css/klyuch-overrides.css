@@ -8157,3 +8157,226 @@ body.home-one .blur-frame__bg {
     padding-right: 8px !important;
   }
 }
+
+/* ========== t343u: mobile ≤767 — portal drawer pills, diagnostic center, pains, reviews ========== */
+@media (max-width: 767px) {
+  /* 1. Burger menu (body portal): панель и пункты вне .klyuch-header-v206 */
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel.klyuch-nav-bar.navbar-collapse {
+    padding: 72px 16px 24px !important;
+    bottom: 0 !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel .klyuch-nav-drawer-close {
+    display: flex !important;
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: #f3fbf9 !important;
+    color: #2b2a33 !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li > a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 14px 20px !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+    text-decoration: none !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li > a:before {
+    display: none !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(1) > a {
+    color: #7c3aed !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(2) > a {
+    color: #ea580c !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(3) > a {
+    color: #dc2626 !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(4) > a {
+    color: #1a8f4a !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(5) > a {
+    color: #2563eb !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(6) > a {
+    color: #db2777 !important;
+  }
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li:nth-child(7) > a {
+    color: #0891b2 !important;
+  }
+
+  html.klyuch-nav-drawer-portaled .klyuch-nav-drawer-panel > ul > li.current > a {
+    background: #f3fbf9 !important;
+  }
+
+  /* 2. Diagnostic banner — заголовок и «Записаться» по центру */
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-row {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-copy,
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-copy.text-left {
+    text-align: center !important;
+    width: 100% !important;
+    float: none !important;
+  }
+
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-copy h2 {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.home-one section.call-out.klyuch-callout-diagnostic .column.col-md-3,
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-actions,
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-actions.text-right {
+    text-align: center !important;
+    float: none !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding-top: 12px !important;
+  }
+
+  body.home-one section.call-out.klyuch-callout-diagnostic .klyuch-callout-actions .btn-klyuch-white-green.theme-btn {
+    display: inline-flex !important;
+    margin: 0 auto !important;
+    float: none !important;
+  }
+
+  /* 3. #pains — иконка сверху, сетка 2 колонки, равная высота строк */
+  body.home-one #pains .klyuch-pains-hub__mobile-list,
+  body.home-one section#pains.klyuch-pains-t306u .klyuch-pains-hub__mobile-list,
+  body.home-one section#pains.klyuch-pains-t308u .klyuch-pains-hub__mobile-list,
+  body.home-one section#pains.klyuch-pains-t310u .klyuch-pains-hub__mobile-list {
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point--mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point--mobile .klyuch-pains-point__body {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point--mobile .klyuch-feature-item-text {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point .icon {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point h4,
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point h4 a {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 4px !important;
+  }
+
+  body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  /* 4. Reviews — шапка колонкой: аватар+имя, звёзды, текст */
+  body.home-one #reviews .klyuch-review-item__head,
+  body.home-one #reviews .klyuch-review-slide__head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 0 0 8px !important;
+  }
+
+  body.home-one #reviews .klyuch-review-author.klyuch-review-author--top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body.home-one #reviews .klyuch-review-name {
+    font-size: 15px !important;
+    white-space: normal !important;
+  }
+
+  body.home-one #reviews .klyuch-review-stars {
+    position: static !important;
+    display: inline-flex !important;
+    flex: none !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin: 6px 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    width: 100% !important;
+  }
+}
