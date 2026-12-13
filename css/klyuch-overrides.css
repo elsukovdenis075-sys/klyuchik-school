@@ -8545,6 +8545,27 @@ body.home-one section#signup .klyuch-signup-form__submit:disabled {
   cursor: pointer !important;
 }
 
+.klyuch-chat__tg {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 10px !important;
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  background: #1a8f4a !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.klyuch-chat__tg:hover,
+.klyuch-chat__tg:focus-visible {
+  background: #157a3f !important;
+}
+
 .klyuch-chat__launcher {
   display: inline-flex !important;
   align-items: center !important;

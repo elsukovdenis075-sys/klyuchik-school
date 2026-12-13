@@ -577,8 +577,10 @@
   // t231u: форма записи на диагностику (#signup)
   var signupForm = document.getElementById("klyuch-signup-form");
   var signupConfirm = document.getElementById("klyuch-signup-confirm");
+  var signupConfirmTg = document.getElementById("klyuch-signup-confirm-tg");
   var signupConfirmBack = document.getElementById("klyuch-signup-confirm-back");
   var signupContactError = document.getElementById("klyuch-signup-contact-error");
+  var irinaTelegram = "https://t.me/irina_elsukova_0";
 
   function signupTrim(s) {
     return (s || "").replace(/\s+/g, " ").trim();
@@ -612,6 +614,20 @@
     return checked ? checked.value : "";
   }
 
+  function buildSignupTelegramMessage(form, contact) {
+    var name = signupTrim(form.parent_name.value);
+    var age = signupRadioValue(form, "child_age");
+    var format = signupRadioValue(form, "format");
+    var lines = [
+      "Здравствуйте! Хочу записать ребёнка на диагностику.",
+      "Имя: " + name,
+      "Контакт: " + contact.display,
+      "Возраст: " + age,
+      "Формат: " + format,
+    ];
+    return lines.join("\n");
+  }
+
   function showSignupContactError(msg) {
     if (!signupContactError) return;
     var contactInput = signupForm && signupForm.contact;
@@ -626,8 +642,9 @@
     }
   }
 
-  function showSignupConfirm() {
-    if (!signupForm || !signupConfirm) return;
+  function showSignupConfirm(tgHref) {
+    if (!signupForm || !signupConfirm || !signupConfirmTg) return;
+    signupConfirmTg.setAttribute("href", tgHref);
     signupForm.hidden = true;
     signupConfirm.hidden = false;
   }
@@ -639,7 +656,6 @@
   }
 
   if (signupForm) {
-    var signupSubmitBtn = signupForm.querySelector(".klyuch-signup-form__submit");
     signupForm.addEventListener("submit", function (e) {
       e.preventDefault();
       showSignupContactError("");
@@ -654,25 +670,9 @@
         signupForm.contact.focus();
         return;
       }
-      var payload = {
-        kind: "signup",
-        parent: name,
-        contact: contact.display,
-        age: signupRadioValue(signupForm, "child_age"),
-        topic: "Запись на диагностику",
-        format: mapSignupFormat(signupRadioValue(signupForm, "format")),
-      };
-      if (signupSubmitBtn) signupSubmitBtn.disabled = true;
-      deliverLead(payload)
-        .then(function () {
-          showSignupConfirm();
-        })
-        .catch(function () {
-          showSignupContactError("Не получилось отправить. Позвоните +7 (903) 043-67-63.");
-        })
-        .then(function () {
-          if (signupSubmitBtn) signupSubmitBtn.disabled = false;
-        });
+      var text = buildSignupTelegramMessage(signupForm, contact);
+      var tgHref = irinaTelegram + "?text=" + encodeURIComponent(text);
+      showSignupConfirm(tgHref);
     });
 
     signupForm.contact.addEventListener("input", function () {
@@ -684,13 +684,11 @@
 
   if (signupConfirmBack) {
     signupConfirmBack.addEventListener("click", function () {
-      if (signupForm) signupForm.reset();
-      showSignupContactError("");
       hideSignupConfirm();
     });
   }
 
-  // t344u: свой чат «Ирина» вместо виджета Pult. Сообщение уходит только на intakeUrl.
+  // Чат «Ирина» остаётся на странице. Отправка открывает Telegram с готовым текстом.
   var chatRoot = document.getElementById("klyuch-chat");
   var chatPanel = document.getElementById("klyuch-chat-panel");
   var chatForm = document.getElementById("klyuch-chat-form");
@@ -764,30 +762,19 @@
         chatForm.message.focus();
         return;
       }
-      var sendBtn = chatForm.querySelector(".klyuch-chat__send");
-      if (sendBtn) sendBtn.disabled = true;
-      deliverLead({
-        kind: "chat",
-        parent: name,
-        contact: phoneRaw,
-        age: "",
-        topic: message,
-        message: message,
-        format: "Чат",
-      })
-        .then(function () {
-          chatForm.hidden = true;
-          var doneText = document.getElementById("klyuch-chat-done-text");
-          if (doneText) doneText.textContent = "Сообщение отправлено. Ирина ответит.";
-          if (chatDone) chatDone.hidden = false;
-          chatForm.reset();
-        })
-        .catch(function () {
-          setChatError("Сейчас сообщение не отправилось. Позвоните Ирине: +7 (903) 043-67-63.");
-        })
-        .then(function () {
-          if (sendBtn) sendBtn.disabled = false;
-        });
+      var text = [
+        "Здравствуйте!",
+        "Имя: " + name,
+        "Телефон: " + phoneRaw,
+        "Сообщение: " + message,
+      ].join("\n");
+      var tgHref = irinaTelegram + "?text=" + encodeURIComponent(text);
+      var chatTg = document.getElementById("klyuch-chat-tg");
+      if (chatTg) chatTg.setAttribute("href", tgHref);
+      window.open(tgHref, "_blank", "noopener,noreferrer");
+      chatForm.hidden = true;
+      if (chatDone) chatDone.hidden = false;
+      chatForm.reset();
     });
   }
 
