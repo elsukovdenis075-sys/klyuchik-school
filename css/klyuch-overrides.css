@@ -73,6 +73,7 @@ html {
 #for-parents,
 #teacher,
 #reviews,
+#directions,
 #pricing,
 #signup,
 #contacts {
@@ -2297,39 +2298,39 @@ body.home-one section#signup .klyuch-signup-confirm__back {
 }
 
 /* t149u: #pricing «Направления» — скруглённые карточки (вместо 0 15px шаблона) */
-body.home-one section.shop#pricing .team-list .item {
+body.home-one section.shop.klyuch-card-shop .team-list .item {
   border-radius: 15px !important;
   overflow: hidden !important;
   background: #fff;
 }
 
-body.home-one section.shop#pricing .item .img-holder {
+body.home-one section.shop.klyuch-card-shop .item .img-holder {
   position: relative;
   border-radius: 15px 15px 0 0 !important;
   overflow: hidden !important;
   background: #d0d0d0;
 }
 
-body.home-one section.shop#pricing .item .img-holder a {
+body.home-one section.shop.klyuch-card-shop .item .img-holder a {
   display: block;
   line-height: 0;
 }
 
-body.home-one section.shop#pricing .item .img-holder img,
-body.home-one section.shop#pricing .item > figure img {
+body.home-one section.shop.klyuch-card-shop .item .img-holder img,
+body.home-one section.shop.klyuch-card-shop .item > figure img {
   border-radius: 0 !important;
   display: block;
   width: 100%;
   height: auto;
 }
 
-body.home-one section.shop#pricing .item .content {
+body.home-one section.shop.klyuch-card-shop .item .content {
   border-radius: 0 0 15px 15px !important;
   border: 1px solid #ececec !important;
   border-top: 0 !important;
 }
 
-body.home-one section.shop#pricing .item .content:after {
+body.home-one section.shop.klyuch-card-shop .item .content:after {
   display: none !important;
   content: none !important;
 }
@@ -3386,19 +3387,19 @@ body.home-one .klyuch-header-v206 .navbar .navbar-collapse > ul > li:nth-child(7
 }
 
 /* ========== t227u: #pricing «Направления» — низ карточек ========== */
-body.home-one section.shop#pricing .team-list.row {
+body.home-one section.shop.klyuch-card-shop .team-list.row {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: stretch !important;
 }
 
-body.home-one section.shop#pricing .team-list > [class*="col-"] {
+body.home-one section.shop.klyuch-card-shop .team-list > [class*="col-"] {
   display: flex !important;
   flex-direction: column !important;
   margin-bottom: 24px !important;
 }
 
-body.home-one section.shop#pricing .team-list .item {
+body.home-one section.shop.klyuch-card-shop .team-list .item {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 1 auto !important;
@@ -3406,7 +3407,7 @@ body.home-one section.shop#pricing .team-list .item {
   font-family: var(--klyuch-font) !important;
 }
 
-body.home-one section.shop#pricing .item .content {
+body.home-one section.shop.klyuch-card-shop .item .content {
   flex: 1 1 auto !important;
   display: flex !important;
   flex-direction: column !important;
@@ -3416,7 +3417,7 @@ body.home-one section.shop#pricing .item .content {
   text-transform: none !important;
 }
 
-body.home-one section.shop#pricing .item .content h2 {
+body.home-one section.shop.klyuch-card-shop .item .content h2 {
   font-family: var(--klyuch-font) !important;
   font-size: 20px !important;
   font-weight: 800 !important;
@@ -3430,7 +3431,7 @@ body.home-one section.shop#pricing .item .content h2 {
   max-height: none !important;
 }
 
-body.home-one section.shop#pricing .item .content h2 a {
+body.home-one section.shop.klyuch-card-shop .item .content h2 a {
   display: block;
   color: #2b2a33 !important;
   text-transform: none !important;
@@ -3442,7 +3443,7 @@ body.home-one section.shop#pricing .item .content h2 a {
   hyphens: none !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-desc {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-desc {
   font-family: var(--klyuch-font) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
@@ -3453,7 +3454,7 @@ body.home-one section.shop#pricing .item .content .klyuch-pricing-desc {
   text-transform: none !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-rule {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-rule {
   display: block !important;
   width: 100% !important;
   height: 0 !important;
@@ -3463,7 +3464,7 @@ body.home-one section.shop#pricing .item .content .klyuch-pricing-rule {
   background: transparent !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-action-row {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-action-row {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -3472,7 +3473,7 @@ body.home-one section.shop#pricing .item .content .klyuch-pricing-action-row {
   margin: 0 !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-price {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-price {
   font-family: var(--klyuch-font) !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -3483,20 +3484,20 @@ body.home-one section.shop#pricing .item .content .klyuch-pricing-price {
   min-width: 0 !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-amount {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-amount {
   font-size: 23px !important;
   font-weight: 900 !important;
   color: #1a8f4a !important;
 }
 
-body.home-one section.shop#pricing .item .content .klyuch-pricing-per {
+body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-per {
   font-size: 13px !important;
   font-weight: 600 !important;
   color: #6b6873 !important;
   margin-left: 4px !important;
 }
 
-body.home-one section.shop#pricing .item .content a.klyuch-pricing-choose {
+body.home-one section.shop.klyuch-card-shop .item .content a.klyuch-pricing-choose {
   flex: 0 0 auto !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -3516,7 +3517,7 @@ body.home-one section.shop#pricing .item .content a.klyuch-pricing-choose {
   transition: background 0.2s ease, color 0.2s ease !important;
 }
 
-body.home-one section.shop#pricing .item .content a.klyuch-pricing-choose:hover {
+body.home-one section.shop.klyuch-card-shop .item .content a.klyuch-pricing-choose:hover {
   background: #1a8f4a !important;
   color: #fff !important;
 }
@@ -3869,7 +3870,7 @@ body.home-one section.about.klyuch-about-rounded,
 body.home-one section.team.klyuch-teacher-mint,
 body.home-one section.team.klyuch-teacher-layout,
 body.home-one section.feature.klyuch-feature-template,
-body.home-one section.shop#pricing {
+body.home-one section.shop.klyuch-card-shop {
   padding-top: 64px !important;
   padding-bottom: 64px !important;
 }
@@ -3896,11 +3897,11 @@ body.home-one section.feature.klyuch-feature-template .item.left:nth-child(3) {
   margin-bottom: 0 !important;
 }
 
-body.home-one section.shop#pricing {
+body.home-one section.shop.klyuch-card-shop {
   background: #f3fbf9 !important;
 }
 
-body.home-one section.shop#pricing .team-list {
+body.home-one section.shop.klyuch-card-shop .team-list {
   padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
@@ -3920,7 +3921,7 @@ body.home-one section.call-out.klyuch-callout-strip.klyuch-callout-compact {
   body.home-one section.team.klyuch-teacher-mint,
 body.home-one section.team.klyuch-teacher-layout,
   body.home-one section.feature.klyuch-feature-template,
-  body.home-one section.shop#pricing,
+  body.home-one section.shop.klyuch-card-shop,
   body.home-one #reviews.klyuch-reviews-section {
     padding-top: 44px !important;
     padding-bottom: 44px !important;
@@ -5376,6 +5377,7 @@ body.home-one section#hero.klyuch-hero-static,
 body.home-one section#for-parents,
 body.home-one section#teacher,
 body.home-one section#reviews,
+body.home-one section#directions,
 body.home-one section#pricing,
 body.home-one section#signup,
 body.home-one section#contacts.klyuch-contacts-block,
@@ -6344,15 +6346,15 @@ body.home-one #teacher .klyuch-teacher-gallery__thumb {
   height: 100% !important;
 }
 
-body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing {
+body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing {
   display: block !important;
   width: 100% !important;
   aspect-ratio: 270 / 275 !important;
   border-radius: 15px 15px 0 0 !important;
 }
 
-body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing .blur-frame__img,
-body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing .blur-frame__bg {
+body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing .blur-frame__img,
+body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing .blur-frame__bg {
   width: 100% !important;
   height: 100% !important;
 }
@@ -6697,7 +6699,7 @@ body.home-one section.about.klyuch-about-rounded#for-parents,
 body.home-one section.about.klyuch-for-parents-mint#for-parents,
 body.home-one section.team.klyuch-teacher-mint#teacher,
 body.home-one section#teacher.team,
-body.home-one section.shop#pricing,
+body.home-one section.shop.klyuch-card-shop,
 body.home-one section#signup.klyuch-signup-section {
   padding-top: var(--section-py) !important;
   padding-bottom: var(--section-py) !important;
@@ -6784,26 +6786,26 @@ body.home-one section#pains.klyuch-pains-t308u .klyuch-pains-hub {
   column-gap: var(--grid-gap) !important;
 }
 
-body.home-one section.shop#pricing .team-list.row {
+body.home-one section.shop.klyuch-card-shop .team-list.row {
   margin-left: 0 !important;
   margin-right: 0 !important;
   row-gap: var(--stack-gap) !important;
 }
 
-body.home-one section.shop#pricing .team-list > [class*="col-"] {
+body.home-one section.shop.klyuch-card-shop .team-list > [class*="col-"] {
   padding-left: 0 !important;
   padding-right: 0 !important;
   margin-bottom: 0 !important;
 }
 
-body.home-one section.shop#pricing .team-list .item {
+body.home-one section.shop.klyuch-card-shop .team-list .item {
   margin-left: 0 !important;
   margin-right: 0 !important;
   width: 100% !important;
   height: 100% !important;
 }
 
-body.home-one section.shop#pricing .item .content {
+body.home-one section.shop.klyuch-card-shop .item .content {
   padding: var(--card-pad) !important;
 }
 
@@ -6865,13 +6867,13 @@ body.home-one #contacts .klyuch-contacts-footer-wave svg {
   body.home-one #for-parents .klyuch-for-parents__grid,
   body.home-one #teacher .klyuch-teacher__grid,
   body.home-one #reviews .klyuch-reviews-grid,
-  body.home-one section.shop#pricing .team-list.row {
+  body.home-one section.shop.klyuch-card-shop .team-list.row {
     row-gap: var(--stack-gap) !important;
   }
 }
 
 @media (max-width: 767px) {
-  body.home-one section.shop#pricing .team-list .item {
+  body.home-one section.shop.klyuch-card-shop .team-list .item {
     margin-left: 0 !important;
     margin-right: 0 !important;
     max-width: none !important;
@@ -7448,7 +7450,7 @@ body.home-one .klyuch-hero-pill {
     white-space: normal !important;
   }
 
-  body.home-one section.shop#pricing .team-list.row {
+  body.home-one section.shop.klyuch-card-shop .team-list.row {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 16px !important;
@@ -7456,7 +7458,7 @@ body.home-one .klyuch-hero-pill {
     margin-right: 0 !important;
   }
 
-  body.home-one section.shop#pricing .team-list > [class*="col-"] {
+  body.home-one section.shop.klyuch-card-shop .team-list > [class*="col-"] {
     width: 100% !important;
     max-width: 100% !important;
     flex: none !important;
@@ -7465,27 +7467,27 @@ body.home-one .klyuch-hero-pill {
     padding-right: 0 !important;
   }
 
-  body.home-one section.shop#pricing .team-list .item {
+  body.home-one section.shop.klyuch-card-shop .team-list .item {
     margin: 0 !important;
     width: 100% !important;
     height: 100% !important;
   }
 
-  body.home-one section.shop#pricing .item .content h2,
-  body.home-one section.shop#pricing .item .content h2 a {
+  body.home-one section.shop.klyuch-card-shop .item .content h2,
+  body.home-one section.shop.klyuch-card-shop .item .content h2 a {
     font-size: 15px !important;
     line-height: 1.2 !important;
     white-space: normal !important;
   }
 
-  body.home-one section.shop#pricing .item .content .klyuch-pricing-desc,
-  body.home-one section.shop#pricing .item .content .klyuch-pricing-per {
+  body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-desc,
+  body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-per {
     font-size: 12px !important;
     line-height: 1.3 !important;
     white-space: normal !important;
   }
 
-  body.home-one section.shop#pricing .item .content .klyuch-pricing-amount {
+  body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-amount {
     font-size: 18px !important;
   }
 }
@@ -7772,7 +7774,7 @@ body.home-one .blur-frame__bg {
   body.home-one section#pains.klyuch-pains-t308u .klyuch-pains-hub__mobile-list,
   body.home-one #reviews .klyuch-lesson-stack,
   body.home-one #reviews .klyuch-review-stack,
-  body.home-one section.shop#pricing .team-list.row {
+  body.home-one section.shop.klyuch-card-shop .team-list.row {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(var(--klyuch-card-grid-min), 1fr)) !important;
     gap: var(--klyuch-card-grid-gap-mobile) !important;
@@ -7782,7 +7784,7 @@ body.home-one .blur-frame__bg {
     margin-right: 0 !important;
   }
 
-  body.home-one section.shop#pricing .team-list > [class*="col-"] {
+  body.home-one section.shop.klyuch-card-shop .team-list > [class*="col-"] {
     width: auto !important;
     max-width: none !important;
     flex: none !important;
@@ -7793,8 +7795,8 @@ body.home-one .blur-frame__bg {
     margin-bottom: 0 !important;
   }
 
-  body.home-one section.shop#pricing .shop .item,
-  body.home-one section.shop#pricing .team-list .item {
+  body.home-one section.shop.klyuch-card-shop .shop .item,
+  body.home-one section.shop.klyuch-card-shop .team-list .item {
     margin: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -7802,38 +7804,38 @@ body.home-one .blur-frame__bg {
     width: 100% !important;
   }
 
-  body.home-one section.shop#pricing .item .img-holder {
+  body.home-one section.shop.klyuch-card-shop .item .img-holder {
     margin: 0 !important;
     width: 100% !important;
   }
 
-  body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing {
+  body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing {
     display: block !important;
     width: 100% !important;
     aspect-ratio: 4 / 5 !important;
     overflow: hidden !important;
   }
 
-  body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing .blur-frame__img,
-  body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing .blur-frame__bg {
+  body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing .blur-frame__img,
+  body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing .blur-frame__bg {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
   }
 
-  body.home-one section.shop#pricing .item .content .klyuch-pricing-action-row {
+  body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-action-row {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 12px !important;
   }
 
-  body.home-one section.shop#pricing .item .content .klyuch-pricing-price {
+  body.home-one section.shop.klyuch-card-shop .item .content .klyuch-pricing-price {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
 
-  body.home-one section.shop#pricing .item .content a.klyuch-pricing-choose {
+  body.home-one section.shop.klyuch-card-shop .item .content a.klyuch-pricing-choose {
     width: 100% !important;
     flex: none !important;
     box-sizing: border-box !important;
@@ -7887,12 +7889,12 @@ body.home-one .blur-frame__bg {
     padding: 16px !important;
   }
 
-  body.home-one section.shop#pricing .item .content {
+  body.home-one section.shop.klyuch-card-shop .item .content {
     padding: 16px !important;
   }
 
-  body.home-one section.shop#pricing .item .content h2,
-  body.home-one section.shop#pricing .item .content h2 a {
+  body.home-one section.shop.klyuch-card-shop .item .content h2,
+  body.home-one section.shop.klyuch-card-shop .item .content h2 a {
     font-size: 15px !important;
   }
 
@@ -8028,7 +8030,7 @@ body.home-one .blur-frame__bg {
   body.home-one section#pains.klyuch-pains-t310u .klyuch-pains-hub__mobile-list,
   body.home-one #reviews .klyuch-lesson-stack,
   body.home-one #reviews .klyuch-review-stack,
-  body.home-one section.shop#pricing .team-list.row {
+  body.home-one section.shop.klyuch-card-shop .team-list.row {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
@@ -8038,13 +8040,13 @@ body.home-one .blur-frame__bg {
     margin-right: 0 !important;
   }
 
-  body.home-one section.shop#pricing .team-list.row::before,
-  body.home-one section.shop#pricing .team-list.row::after {
+  body.home-one section.shop.klyuch-card-shop .team-list.row::before,
+  body.home-one section.shop.klyuch-card-shop .team-list.row::after {
     display: none !important;
     content: none !important;
   }
 
-  body.home-one section.shop#pricing .team-list > [class*="col-"] {
+  body.home-one section.shop.klyuch-card-shop .team-list > [class*="col-"] {
     display: contents !important;
     width: auto !important;
     max-width: none !important;
@@ -8054,7 +8056,7 @@ body.home-one .blur-frame__bg {
     padding: 0 !important;
   }
 
-  body.home-one section.shop#pricing .team-list .item {
+  body.home-one section.shop.klyuch-card-shop .team-list .item {
     margin: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -8068,7 +8070,7 @@ body.home-one .blur-frame__bg {
     flex-direction: unset !important;
   }
 
-  body.home-one section.shop#pricing .item .img-holder .blur-frame--pricing {
+  body.home-one section.shop.klyuch-card-shop .item .img-holder .blur-frame--pricing {
     aspect-ratio: 4 / 3 !important;
   }
 
@@ -8085,7 +8087,7 @@ body.home-one .blur-frame__bg {
     body.home-one section#pains.klyuch-pains-t310u .klyuch-pains-hub__mobile-list,
     body.home-one #reviews .klyuch-lesson-stack,
     body.home-one #reviews .klyuch-review-stack,
-    body.home-one section.shop#pricing .team-list.row {
+    body.home-one section.shop.klyuch-card-shop .team-list.row {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
   }
@@ -8094,15 +8096,15 @@ body.home-one .blur-frame__bg {
     body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point--mobile,
     body.home-one #reviews .klyuch-lesson-card,
     body.home-one #reviews .klyuch-review-card--stack,
-    body.home-one section.shop#pricing .item .content {
+    body.home-one section.shop.klyuch-card-shop .item .content {
       padding: 12px !important;
     }
 
     body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point h4,
     body.home-one section#pains .klyuch-pains-hub__mobile-list .klyuch-pains-point h4 a,
     body.home-one #reviews .klyuch-lesson-card__title,
-    body.home-one section.shop#pricing .item .content h2,
-    body.home-one section.shop#pricing .item .content h2 a {
+    body.home-one section.shop.klyuch-card-shop .item .content h2,
+    body.home-one section.shop.klyuch-card-shop .item .content h2 a {
       font-size: 15px !important;
     }
 
@@ -8146,14 +8148,14 @@ body.home-one .blur-frame__bg {
 
 @media (max-width: 359px) {
   body.home-one #pains .klyuch-pains-hub__mobile-list,
-  body.home-one section.shop#pricing .team-list.row,
+  body.home-one section.shop.klyuch-card-shop .team-list.row,
   body.home-one #reviews .klyuch-lesson-stack,
   body.home-one #reviews .klyuch-review-stack {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  body.home-one section.shop#pricing .klyuch-pains-t308u__container,
-  body.home-one section.shop#pricing .container,
+  body.home-one section.shop.klyuch-card-shop .klyuch-pains-t308u__container,
+  body.home-one section.shop.klyuch-card-shop .container,
   body.home-one section#pains .klyuch-pains-t308u__container {
     padding-left: 8px !important;
     padding-right: 8px !important;
@@ -8590,4 +8592,61 @@ body.home-one section#signup .klyuch-signup-form__submit:disabled {
 .klyuch-chat__send:hover,
 .klyuch-chat__send:focus-visible {
   background: #157a3f !important;
+}
+
+/* t345u: направления отдельно от тарифов; чипы «Что интересует» */
+body.home-one #directions .klyuch-tariffs-title {
+  margin-top: 56px !important;
+}
+
+body.home-one #directions .klyuch-directions::before,
+body.home-one #directions .klyuch-directions::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.home-one #directions .klyuch-directions .klyuch-pricing-action-row {
+  justify-content: flex-end !important;
+}
+
+body.home-one #directions .klyuch-directions a.klyuch-pricing-choose {
+  white-space: normal !important;
+  text-align: center !important;
+}
+
+@media (min-width: 768px) {
+  body.home-one #directions .klyuch-directions {
+    gap: 24px !important;
+  }
+
+  body.home-one #directions .klyuch-directions > [class*="col-"] {
+    width: calc((100% - 24px) / 2) !important;
+    max-width: calc((100% - 24px) / 2) !important;
+    flex: 0 0 calc((100% - 24px) / 2) !important;
+  }
+}
+
+@media (min-width: 992px) {
+  body.home-one #directions .klyuch-directions {
+    justify-content: center !important;
+    gap: 28px !important;
+  }
+
+  body.home-one #directions .klyuch-directions > [class*="col-"] {
+    width: calc((100% - 56px) / 3) !important;
+    max-width: calc((100% - 56px) / 3) !important;
+    flex: 0 0 calc((100% - 56px) / 3) !important;
+  }
+}
+
+body.home-one section#signup .klyuch-signup-chips--interest .klyuch-signup-chip {
+  max-width: 100% !important;
+}
+
+body.home-one section#signup .klyuch-signup-chips--interest .klyuch-signup-chip__text {
+  white-space: normal !important;
+}
+
+body.home-one section#signup #klyuch-signup-interest-error {
+  margin: 10px 0 0 !important;
 }

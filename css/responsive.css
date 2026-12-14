@@ -454,7 +454,7 @@
 
 /* t336u: pricing cards — без margin auto на узком экране */
 @media only screen and (max-width: 767px) {
-	body.home-one section.shop#pricing .team-list .item {
+	body.home-one section.shop.klyuch-card-shop .team-list .item {
 		margin-left: 0 !important;
 		margin-right: 0 !important;
 		width: 100% !important;
