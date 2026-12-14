@@ -4,7 +4,7 @@
     "for-parents",
     "teacher",
     "reviews",
-    "pricing",
+    "directions",
     "signup",
     "contacts",
   ];
@@ -462,6 +462,12 @@
     "Другое",
   ];
   var GOOGLE_FORM_FORMATS = ["Онлайн", "Очно (Н. Новгород)", "Пока не знаю"];
+  var DIRECTION_TOPICS = {
+    "Подготовка к школе": "Подготовка к школе",
+    "Осознанное чтение": "Чтение",
+    "Дисграфия и почерк": "Дисграфия",
+    "Репетитор 1–4 класс": "Репетитор 1–4 класс",
+  };
   var leadCfg = {
     intakeUrl: "",
     googleFormAction:
@@ -526,14 +532,23 @@
     form.target = "klyuch-lead-frame";
     form.acceptCharset = "UTF-8";
     form.style.display = "none";
-    var topic = GOOGLE_FORM_TOPICS.indexOf(payload.topic) === -1 ? "Другое" : payload.topic;
+    var direction = payload.direction || "";
+    var mappedTopic = DIRECTION_TOPICS[direction] || "";
+    var topic = mappedTopic && GOOGLE_FORM_TOPICS.indexOf(mappedTopic) !== -1
+      ? mappedTopic
+      : (direction ? "" : (GOOGLE_FORM_TOPICS.indexOf(payload.topic) === -1 ? "Другое" : payload.topic));
     var format = mapSignupFormat(payload.format);
     if (GOOGLE_FORM_FORMATS.indexOf(format) === -1) format = "Пока не знаю";
+    var age = payload.age || "";
+    if (direction) {
+      var note = "Запись на диагностику · " + direction;
+      age = age ? age + " · " + note : note;
+    }
     var fields = {};
     fields[leadCfg.entry.parent] = payload.parent;
     fields[leadCfg.entry.contact] = payload.contact;
-    fields[leadCfg.entry.age] = payload.age || "";
-    fields[leadCfg.entry.topic] = topic;
+    fields[leadCfg.entry.age] = age;
+    if (topic) fields[leadCfg.entry.topic] = topic;
     fields[leadCfg.entry.format] = format;
     Object.keys(fields).forEach(function (name) {
       var input = document.createElement("input");
@@ -581,6 +596,7 @@
   var signupConfirmBack = document.getElementById("klyuch-signup-confirm-back");
   var signupContactError = document.getElementById("klyuch-signup-contact-error");
   var irinaTelegram = "https://t.me/irina_elsukova_0";
+  var signupInterestError = document.getElementById("klyuch-signup-interest-error");
 
   function signupTrim(s) {
     return (s || "").replace(/\s+/g, " ").trim();
@@ -624,8 +640,30 @@
       "Контакт: " + contact.display,
       "Возраст: " + age,
       "Формат: " + format,
+      "Направление: " + signupRadioValue(form, "interest"),
     ];
     return lines.join("\n");
+  }
+
+  function showSignupInterestError(msg) {
+    if (!signupInterestError) return;
+    if (msg) {
+      signupInterestError.textContent = msg;
+      signupInterestError.removeAttribute("hidden");
+    } else {
+      signupInterestError.textContent = "";
+      signupInterestError.setAttribute("hidden", "");
+    }
+  }
+
+  function selectSignupInterest(value) {
+    if (!signupForm || !value) return;
+    hideSignupConfirm();
+    var radios = signupForm.querySelectorAll('input[name="interest"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = radios[i].value === value;
+    }
+    showSignupInterestError("");
   }
 
   function showSignupContactError(msg) {
@@ -670,6 +708,14 @@
         signupForm.contact.focus();
         return;
       }
+      var direction = signupRadioValue(signupForm, "interest");
+      if (!direction) {
+        showSignupInterestError("Выберите, какое направление интересует");
+        var firstInterest = signupForm.querySelector('input[name="interest"]');
+        if (firstInterest) firstInterest.focus();
+        return;
+      }
+      showSignupInterestError("");
       var text = buildSignupTelegramMessage(signupForm, contact);
       var tgHref = irinaTelegram + "?text=" + encodeURIComponent(text);
       showSignupConfirm(tgHref);
@@ -682,8 +728,17 @@
     });
   }
 
+  document.addEventListener("click", function (e) {
+    var choice = e.target.closest && e.target.closest("[data-interest]");
+    if (!choice) return;
+    selectSignupInterest(choice.getAttribute("data-interest"));
+  });
+
   if (signupConfirmBack) {
     signupConfirmBack.addEventListener("click", function () {
+      if (signupForm) signupForm.reset();
+      showSignupContactError("");
+      showSignupInterestError("");
       hideSignupConfirm();
     });
   }
