@@ -592,19 +592,13 @@
   // t231u: форма записи на диагностику (#signup)
   var signupForm = document.getElementById("klyuch-signup-form");
   var signupConfirm = document.getElementById("klyuch-signup-confirm");
-  var signupConfirmTg = document.getElementById("klyuch-signup-confirm-tg");
+  var signupConfirmPhone = document.getElementById("klyuch-signup-confirm-phone");
   var signupConfirmBack = document.getElementById("klyuch-signup-confirm-back");
   var signupContactError = document.getElementById("klyuch-signup-contact-error");
   var signupConsentError = document.getElementById("klyuch-signup-consent-error");
-  var irinaTelegram = "https://t.me/irina_elsukova_0";
-  var TELEGRAM_HELLO = "Здравствуйте! Хочу узнать подробнее о занятиях в школе «Ключик».";
   var signupInterestError = document.getElementById("klyuch-signup-interest-error");
   var signupConfirmTitle = document.getElementById("klyuch-signup-confirm-title");
   var signupConfirmText = document.getElementById("klyuch-signup-confirm-text");
-
-  function telegramHref(text) {
-    return irinaTelegram + "?text=" + encodeURIComponent(text || TELEGRAM_HELLO);
-  }
 
   function signupTrim(s) {
     return (s || "").replace(/\s+/g, " ").trim();
@@ -636,21 +630,6 @@
   function signupRadioValue(form, name) {
     var checked = form.querySelector('input[name="' + name + '"]:checked');
     return checked ? checked.value : "";
-  }
-
-  function buildSignupTelegramMessage(form, contact) {
-    var name = signupTrim(form.parent_name.value);
-    var age = signupRadioValue(form, "child_age");
-    var format = signupRadioValue(form, "format");
-    var lines = [
-      "Здравствуйте! Хочу записать ребёнка на диагностику.",
-      "Имя: " + name,
-      "Контакт: " + contact.display,
-      "Возраст: " + age,
-      "Формат: " + format,
-      "Направление: " + signupRadioValue(form, "interest"),
-    ];
-    return lines.join("\n");
   }
 
   function showSignupInterestError(msg) {
@@ -702,19 +681,18 @@
     }
   }
 
-  function showSignupConfirm(tgHref, sent) {
-    if (!signupForm || !signupConfirm || !signupConfirmTg) return;
-    signupConfirmTg.setAttribute("href", tgHref);
+  function showSignupConfirm(sent) {
+    if (!signupForm || !signupConfirm) return;
     if (sent) {
       if (signupConfirmTitle) signupConfirmTitle.textContent = "Заявка отправлена!";
       if (signupConfirmText) signupConfirmText.textContent = "Мы скоро свяжемся с вами.";
-      signupConfirmTg.textContent = "Или напишите нам сразу в Telegram";
       signupConfirm.classList.remove("is-fallback");
+      if (signupConfirmPhone) signupConfirmPhone.hidden = true;
     } else {
       if (signupConfirmTitle) signupConfirmTitle.textContent = "Заявка пока не ушла";
-      if (signupConfirmText) signupConfirmText.textContent = "Напишите нам в Telegram — текст уже подготовлен — или позвоните +7 (903) 043-67-63.";
-      signupConfirmTg.textContent = "Написать в Telegram";
+      if (signupConfirmText) signupConfirmText.textContent = "Попробуйте ещё раз или позвоните +7 (903) 043-67-63.";
       signupConfirm.classList.add("is-fallback");
+      if (signupConfirmPhone) signupConfirmPhone.hidden = false;
     }
     signupForm.hidden = true;
     signupConfirm.hidden = false;
@@ -755,8 +733,6 @@
         if (signupForm.pd_consent) signupForm.pd_consent.focus();
         return;
       }
-      var text = buildSignupTelegramMessage(signupForm, contact);
-      var tgHref = telegramHref(text);
       var payload = {
         kind: "signup",
         parent: name,
@@ -769,9 +745,9 @@
       var submitBtn = signupForm.querySelector(".klyuch-signup-form__submit");
       if (submitBtn) submitBtn.disabled = true;
       deliverLead(payload).then(function () {
-        showSignupConfirm(tgHref, true);
+        showSignupConfirm(true);
       }).catch(function () {
-        showSignupConfirm(tgHref, false);
+        showSignupConfirm(false);
       }).then(function () {
         if (submitBtn) submitBtn.disabled = false;
       });
@@ -812,7 +788,7 @@
     });
   }
 
-  // Чат «Ключик»: сообщение уходит в таблицу и в Max. Telegram — только запасной путь.
+  // Чат «Ключик»: сообщение уходит в таблицу и в Max.
   var chatRoot = document.getElementById("klyuch-chat");
   var chatPanel = document.getElementById("klyuch-chat-panel");
   var chatForm = document.getElementById("klyuch-chat-form");
@@ -841,6 +817,13 @@
     }
   }
 
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest && e.target.closest("[data-klyuch-open-chat]");
+    if (!opener) return;
+    e.preventDefault();
+    setChatOpen(true);
+  });
+
   if (chatRoot && chatForm && chatOpenBtn) {
     chatOpenBtn.addEventListener("click", function () {
       setChatOpen(chatPanel.hidden);
@@ -864,18 +847,13 @@
       });
     }
 
-    function showChatResult(sent, tgHref) {
+    function showChatResult(sent) {
       var doneText = document.getElementById("klyuch-chat-done-text");
-      var chatTg = document.getElementById("klyuch-chat-tg");
       var chatPhone = document.getElementById("klyuch-chat-phone");
       if (doneText) {
         doneText.textContent = sent
           ? "Сообщение отправлено. Мы скоро ответим."
-          : "Сейчас сообщение не ушло с сайта. Напишите в Telegram или позвоните.";
-      }
-      if (chatTg) {
-        chatTg.setAttribute("href", tgHref);
-        chatTg.hidden = !!sent;
+          : "Сейчас сообщение не ушло с сайта. Позвоните или попробуйте ещё раз.";
       }
       if (chatPhone) chatPhone.hidden = !!sent;
       chatForm.hidden = true;
@@ -909,13 +887,6 @@
         if (chatForm.pd_consent) chatForm.pd_consent.focus();
         return;
       }
-      var text = [
-        "Здравствуйте!",
-        "Имя: " + name,
-        "Телефон: " + phoneRaw,
-        "Сообщение: " + message,
-      ].join("\n");
-      var tgHref = telegramHref(text);
       var payload = {
         kind: "chat",
         parent: name,
@@ -925,10 +896,10 @@
       var sendBtn = chatForm.querySelector(".klyuch-chat__send");
       if (sendBtn) sendBtn.disabled = true;
       deliverLead(payload).then(function () {
-        showChatResult(true, tgHref);
+        showChatResult(true);
         chatForm.reset();
       }).catch(function () {
-        showChatResult(false, tgHref);
+        showChatResult(false);
       }).then(function () {
         if (sendBtn) sendBtn.disabled = false;
       });

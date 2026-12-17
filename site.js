@@ -154,7 +154,7 @@ const FAQ_ITEMS = [
   {
     q: "Как записаться?",
     a:
-      "Оставьте заявку в <a href=\"#signup\">форме</a>, напишите Ирине в <a href=\"https://t.me/irina_elsukova_0\">Telegram</a> или позвоните <a href=\"tel:+79030436763\">+7&nbsp;(903)&nbsp;043-67-63</a>.",
+      "Оставьте заявку в <a href=\"#signup\">форме</a> или позвоните <a href=\"tel:+79030436763\">+7&nbsp;(903)&nbsp;043-67-63</a>.",
   },
   {
     q: "Сколько длится занятие?",
@@ -209,7 +209,7 @@ const FAQ_ITEMS = [
   {
     q: "Можно перенести или отменить?",
     a:
-      "Да, если предупредить заранее: напишите в Telegram. Конкретные сроки переноса уточним при записи.",
+      "Да, если предупредить заранее: напишите через форму на сайте или позвоните. Конкретные сроки переноса уточним при записи.",
   },
   {
     q: "Кубики Зайцева — это отдельный курс?",
@@ -219,7 +219,7 @@ const FAQ_ITEMS = [
   {
     q: "Ораторство и радиоспектакли — уже ведёте?",
     a:
-      "Пока нет. Когда наберётся 10 семей, запустим индивидуально — если интересно, напишите Ирине в Telegram.",
+      "Пока нет. Когда наберётся 10 семей, запустим индивидуально — если интересно, оставьте заявку на сайте.",
   },
   {
     q: "Занятия только у Ирины?",
@@ -304,7 +304,7 @@ const DEFAULT_CONFIG = {
   programs: PROGRAMS,
   contacts: {
     telegramChannel: "https://t.me/klushikkk",
-    telegramContact: "@irina_elsukova_0",
+    telegramContact: "",
     maxChannel: "https://max.ru/channel_klyuchik_nn",
     phone: "+7 (903) 043-67-63",
     phoneTel: "+79030436763",
@@ -436,7 +436,7 @@ const DEFAULT_CONFIG = {
 };
 
 let signupFormsCfg = null;
-let signupTgContact = "irina_elsukova_0";
+let signupTgContact = "";
 
 function formsPlaceholder(value) {
   return !value || String(value).includes("REPLACE");
@@ -612,10 +612,10 @@ function initYandexMetrika(cfg) {
 
 function updateSignupFormUi(forms, contactHandle) {
   signupFormsCfg = forms || {};
-  signupTgContact = contactHandle || "irina_elsukova_0";
+  signupTgContact = isPersonalTelegram(contactHandle) ? "" : contactHandle || "";
   const mode = resolveSubmitMode(signupFormsCfg);
   const googleUrl = resolveGoogleViewUrl(signupFormsCfg);
-  const tg = tgUrl(signupTgContact);
+  const tg = safeContactHref(signupTgContact);
   const note = el("form-note");
   const submitBtn = el("signup-submit-btn");
   const btnContact = el("btn-contact");
@@ -675,8 +675,6 @@ function renderPrograms(cfg) {
   if (!grid) return;
   let list = cfg?.programs?.length ? cfg.programs : PROGRAMS;
   list = list.filter((p) => p.title !== "Направление педагога" && !p.waitlist);
-  const tg = String(cfg?.contacts?.telegramContact || "irina_elsukova_0").replace(/^@/, "");
-  grid.dataset.tg = tg;
   grid.className = "directions-grid";
   grid.innerHTML = list
     .map(
@@ -701,25 +699,32 @@ function bindWaitlist(grid) {
     const btn = e.target.closest("[data-waitlist]");
     if (!btn || btn.disabled) return;
     const id = btn.getAttribute("data-waitlist");
-    const title = btn.getAttribute("data-title") || "Школа оратора";
     markWaitlist(id);
     btn.disabled = true;
     btn.textContent = "Вы уже отметились";
     const article = btn.closest(".direction-row");
     const hint = article?.querySelector(".waitlist__hint");
     if (hint) {
-      hint.textContent =
-        "Вы в списке. Сейчас откроется Telegram — отправьте сообщение, чтобы Ирина увидела отметку.";
+      hint.textContent = "Вы в списке. Оставьте заявку в форме записи — так мы увидим отметку.";
     }
     const dots = article?.querySelector(".waitlist-dots");
     if (dots && !dots.querySelector(".waitlist-dot--you")) {
       const first = dots.querySelector(".waitlist-dot");
       if (first) first.classList.add("waitlist-dot--you");
     }
-    const handle = grid.dataset.tg || "irina_elsukova_0";
-    const text = `Здравствуйте! Интересно направление «${title}». Напишите, когда наберётся 10 семей — готовы обсудить старт.`;
-    window.open(`https://t.me/${handle}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const signup = document.getElementById("signup");
+    if (signup && signup.scrollIntoView) signup.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.location.href = "index.html#signup";
   });
+}
+
+function isPersonalTelegram(value) {
+  return /irina_elsukova_0/i.test(String(value || ""));
+}
+
+function safeContactHref(handle) {
+  if (!handle || isPersonalTelegram(handle)) return "#signup";
+  return tgUrl(handle);
 }
 
 function tgUrl(handle) {
@@ -1778,7 +1783,6 @@ function setupSignupForm() {
 
     const forms = signupFormsCfg || {};
     const mode = resolveSubmitMode(forms);
-    const tg = tgUrl(signupTgContact);
 
     if (mode === "google_post") {
       if (submitGooglePost(forms, payload)) {
@@ -1796,17 +1800,20 @@ function setupSignupForm() {
       }
     }
 
-    const norm = normalizeSignupPayload(payload);
-    const text = [
-      "Заявка с сайта Ключик",
-      "",
-      `Имя: ${norm.parent}`,
-      `Связь: ${norm.contact}`,
-      `Возраст ребёнка: ${norm.age}`,
-      `Запрос: ${norm.topic}`,
-      `Формат: ${norm.format}`,
-    ].join("\n");
-    window.open(`${tg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const openTg = tgUrl(signupTgContact);
+    if (signupTgContact && !isPersonalTelegram(openTg) && openTg !== "#") {
+      const norm = normalizeSignupPayload(payload);
+      const text = [
+        "Заявка с сайта Ключик",
+        "",
+        `Имя: ${norm.parent}`,
+        `Связь: ${norm.contact}`,
+        `Возраст ребёнка: ${norm.age}`,
+        `Запрос: ${norm.topic}`,
+        `Формат: ${norm.format}`,
+      ].join("\n");
+      window.open(`${openTg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
   });
   form.dataset.bound = "1";
 }
@@ -1823,14 +1830,16 @@ function setupMagnetForm() {
       form.reportValidity();
       return;
     }
-    const tg = tgUrl(signupTgContact || "irina_elsukova_0");
-    const text = [
-      "Чек-лист «Готов ли к 1 классу» — заявка с сайта Ключик",
-      "",
-      `Имя: ${parent}`,
-      `Связь: ${contact}`,
-    ].join("\n");
-    window.open(`${tg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const openTg = tgUrl(signupTgContact);
+    if (signupTgContact && !isPersonalTelegram(openTg) && openTg !== "#") {
+      const text = [
+        "Чек-лист «Готов ли к 1 классу» — заявка с сайта Ключик",
+        "",
+        `Имя: ${parent}`,
+        `Связь: ${contact}`,
+      ].join("\n");
+      window.open(`${openTg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
     const ok = el("magnet-success");
     if (ok) ok.hidden = false;
     form.reset();
@@ -1858,17 +1867,19 @@ function setupNpsForm() {
     if (!score) return;
     const comment = String(data.get("comment") || "").trim();
     const contact = String(data.get("contact") || "").trim();
-    const tg = tgUrl(signupTgContact || "irina_elsukova_0");
-    const text = [
-      "Обратная связь с сайта «Ключик»",
-      "",
-      `Оценка: ${score}/10`,
-      comment ? `Комментарий: ${comment}` : "",
-      contact ? `Связь: ${contact}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.open(`${tg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const openTg = tgUrl(signupTgContact);
+    if (signupTgContact && !isPersonalTelegram(openTg) && openTg !== "#") {
+      const text = [
+        "Обратная связь с сайта «Ключик»",
+        "",
+        `Оценка: ${score}/10`,
+        comment ? `Комментарий: ${comment}` : "",
+        contact ? `Связь: ${contact}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+      window.open(`${openTg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
     const ok = el("nps-success");
     if (ok) ok.hidden = false;
   });
@@ -1926,7 +1937,7 @@ function applyLegalPageDraft(cfg) {
   const isPlaceholder = (v) => !v || String(v).includes("REPLACE");
   const teacher = cfg?.teacher?.name || "Ирина Васильевна Елсукова";
   const contact =
-    !isPlaceholder(legal.email) ? legal.email : c.phone || "Telegram: @irina_elsukova_0";
+    !isPlaceholder(legal.email) ? legal.email : c.phone || "";
   const map = {
     REPLACE_ENTITY: isPlaceholder(legal.entityName) ? teacher : legal.entityName,
     REPLACE_INN: isPlaceholder(legal.inn) ? "уточняется" : legal.inn,
@@ -2028,7 +2039,7 @@ function applyConfig(cfg) {
   renderTrustStats(cfg.trust || DEFAULT_CONFIG.trust);
 
   const channel = tgUrl(c.telegramChannel || "https://t.me/klushikkk");
-  const contact = tgUrl(c.telegramContact || "irina_elsukova_0");
+  const contact = safeContactHref(c.telegramContact);
   const maxChannel =
     c.maxChannel && !String(c.maxChannel).includes("REPLACE")
       ? String(c.maxChannel).trim()
@@ -2202,7 +2213,7 @@ function applyConfig(cfg) {
   if (fab) fab.href = contact;
 
   updateSchemaOrg(cfg);
-  updateSignupFormUi(cfg.forms, c.telegramContact || "irina_elsukova_0");
+  updateSignupFormUi(cfg.forms, isPersonalTelegram(c.telegramContact) ? "" : c.telegramContact || "");
 
   const heroSrc = cfg.media?.heroPhoto || HERO_PHOTO;
   const photo = el("hero-photo");
