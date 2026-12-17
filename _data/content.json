@@ -4,7 +4,7 @@
   "brand": {
     "phone": "+7 (903) 043-67-63",
     "phone_href": "tel:+79030436763",
-    "telegram": "https://t.me/irina_elsukova_0",
+    "telegram": "",
     "telegram_channel": "https://t.me/klushikkk",
     "email": "irina.elsukova.68@mail.ru",
     "max_channel": "https://max.ru/channel_klyuchik_nn",
@@ -39,8 +39,8 @@
     "title": "Запись на диагностику",
     "pill": "Первая встреча · 60 минут · 1 199 ₽",
     "description": "Познакомимся с ребёнком, мягко посмотрим уровень и составим понятный план без оценки «на двойку».",
-    "direct_label": "Или напишите / позвоните напрямую:",
-    "telegram": "https://t.me/irina_elsukova_0",
+    "direct_label": "Или позвоните:",
+    "telegram": "",
     "phone": "+7 (903) 043-67-63",
     "phone_href": "tel:+79030436763",
     "defaults": {
@@ -48,7 +48,7 @@
       "format": "Очно в НН"
     },
     "submit": "Записаться на диагностику →",
-    "confirm": "Откроется Telegram с готовым текстом заявки"
+    "confirm": "Заявка отправлена. Мы скоро свяжемся с вами."
   },
   "pains": [
     {
@@ -163,7 +163,7 @@
   "faq_page": [
     {
       "question": "Как записаться?",
-      "answer": "Напишите Ирине в Telegram, позвоните +7 (903) 043-67-63 или нажмите «Запись» на этой странице."
+      "answer": "Оставьте заявку в форме записи, напишите в чат «Ключик» или позвоните +7 (903) 043-67-63."
     },
     {
       "question": "Сколько длится занятие?",

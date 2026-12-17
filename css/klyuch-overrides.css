@@ -725,6 +725,25 @@ p.muted {
   white-space: nowrap !important;
 }
 
+.klyuch-faq a,
+.klyuch-faq-chat {
+  color: #157a3f !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+}
+
+.klyuch-faq-chat {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  font: inherit !important;
+  font-weight: 800 !important;
+  line-height: inherit !important;
+  cursor: pointer !important;
+}
+
 @media (max-width: 767px) {
   .klyuch-faq summary {
     font-size: 16px !important;
@@ -4660,6 +4679,7 @@ body.home-one #for-parents .klyuch-teacher-btn {
   line-height: 1.2 !important;
   text-decoration: none !important;
   hyphens: none !important;
+  cursor: pointer !important;
 }
 
 body.home-one #for-parents .klyuch-teacher-btn--fill {
@@ -4923,6 +4943,7 @@ body.home-one #teacher .klyuch-teacher-btn {
   line-height: 1.2 !important;
   text-decoration: none !important;
   hyphens: none !important;
+  cursor: pointer !important;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 
@@ -8906,6 +8927,10 @@ body.home-one section#signup #klyuch-signup-consent-error {
   margin: 0 0 12px !important;
 }
 
+body.home-one section#signup .klyuch-signup-confirm__alt[hidden] {
+  display: none !important;
+}
+
 body.home-one section#signup .klyuch-signup-confirm__alt {
   display: block !important;
   width: auto !important;
@@ -8940,6 +8965,7 @@ body.home-one section#signup .klyuch-signup-confirm.is-fallback .klyuch-signup-c
 
 .klyuch-chat__tg[hidden],
 .klyuch-chat__phone[hidden],
+.klyuch-signup-confirm__alt[hidden],
 .klyuch-signup-confirm[hidden],
 #klyuch-signup-form[hidden] {
   display: none !important;
