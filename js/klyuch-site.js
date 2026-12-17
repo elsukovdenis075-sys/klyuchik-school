@@ -595,8 +595,16 @@
   var signupConfirmTg = document.getElementById("klyuch-signup-confirm-tg");
   var signupConfirmBack = document.getElementById("klyuch-signup-confirm-back");
   var signupContactError = document.getElementById("klyuch-signup-contact-error");
+  var signupConsentError = document.getElementById("klyuch-signup-consent-error");
   var irinaTelegram = "https://t.me/irina_elsukova_0";
+  var TELEGRAM_HELLO = "Здравствуйте! Хочу узнать подробнее о занятиях в школе «Ключик».";
   var signupInterestError = document.getElementById("klyuch-signup-interest-error");
+  var signupConfirmTitle = document.getElementById("klyuch-signup-confirm-title");
+  var signupConfirmText = document.getElementById("klyuch-signup-confirm-text");
+
+  function telegramHref(text) {
+    return irinaTelegram + "?text=" + encodeURIComponent(text || TELEGRAM_HELLO);
+  }
 
   function signupTrim(s) {
     return (s || "").replace(/\s+/g, " ").trim();
@@ -680,9 +688,34 @@
     }
   }
 
-  function showSignupConfirm(tgHref) {
+  function showSignupConsentError(msg) {
+    if (!signupConsentError) return;
+    var box = signupForm && signupForm.pd_consent;
+    if (msg) {
+      signupConsentError.textContent = msg;
+      signupConsentError.removeAttribute("hidden");
+      if (box) box.classList.add("klyuch-consent__input--invalid");
+    } else {
+      signupConsentError.textContent = "";
+      signupConsentError.setAttribute("hidden", "");
+      if (box) box.classList.remove("klyuch-consent__input--invalid");
+    }
+  }
+
+  function showSignupConfirm(tgHref, sent) {
     if (!signupForm || !signupConfirm || !signupConfirmTg) return;
     signupConfirmTg.setAttribute("href", tgHref);
+    if (sent) {
+      if (signupConfirmTitle) signupConfirmTitle.textContent = "Заявка отправлена!";
+      if (signupConfirmText) signupConfirmText.textContent = "Мы скоро свяжемся с вами.";
+      signupConfirmTg.textContent = "Или напишите нам сразу в Telegram";
+      signupConfirm.classList.remove("is-fallback");
+    } else {
+      if (signupConfirmTitle) signupConfirmTitle.textContent = "Заявка пока не ушла";
+      if (signupConfirmText) signupConfirmText.textContent = "Напишите нам в Telegram — текст уже подготовлен — или позвоните +7 (903) 043-67-63.";
+      signupConfirmTg.textContent = "Написать в Telegram";
+      signupConfirm.classList.add("is-fallback");
+    }
     signupForm.hidden = true;
     signupConfirm.hidden = false;
   }
@@ -697,6 +730,7 @@
     signupForm.addEventListener("submit", function (e) {
       e.preventDefault();
       showSignupContactError("");
+      showSignupConsentError("");
       var name = signupTrim(signupForm.parent_name.value);
       if (!name || name.length < 2) {
         signupForm.parent_name.focus();
@@ -716,9 +750,31 @@
         return;
       }
       showSignupInterestError("");
+      if (!signupForm.pd_consent || !signupForm.pd_consent.checked) {
+        showSignupConsentError("Подтвердите согласие на обработку персональных данных");
+        if (signupForm.pd_consent) signupForm.pd_consent.focus();
+        return;
+      }
       var text = buildSignupTelegramMessage(signupForm, contact);
-      var tgHref = irinaTelegram + "?text=" + encodeURIComponent(text);
-      showSignupConfirm(tgHref);
+      var tgHref = telegramHref(text);
+      var payload = {
+        kind: "signup",
+        parent: name,
+        contact: contact.display,
+        age: signupRadioValue(signupForm, "child_age"),
+        topic: direction,
+        format: signupRadioValue(signupForm, "format"),
+        interest: direction,
+      };
+      var submitBtn = signupForm.querySelector(".klyuch-signup-form__submit");
+      if (submitBtn) submitBtn.disabled = true;
+      deliverLead(payload).then(function () {
+        showSignupConfirm(tgHref, true);
+      }).catch(function () {
+        showSignupConfirm(tgHref, false);
+      }).then(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
     });
 
     signupForm.contact.addEventListener("input", function () {
@@ -726,12 +782,24 @@
         showSignupContactError("");
       }
     });
+    if (signupForm.pd_consent) {
+      signupForm.pd_consent.addEventListener("change", function () {
+        if (signupForm.pd_consent.checked) showSignupConsentError("");
+      });
+    }
   }
 
   document.addEventListener("click", function (e) {
     var choice = e.target.closest && e.target.closest("[data-interest]");
     if (!choice) return;
     selectSignupInterest(choice.getAttribute("data-interest"));
+    if (e.target.closest && e.target.closest("a[href^='#']")) return;
+    var card = choice.classList && choice.classList.contains("klyuch-direction")
+      ? choice
+      : choice.closest && choice.closest(".klyuch-direction");
+    if (!card) return;
+    lockNavForScroll("signup");
+    scrollToSectionId("signup", "smooth");
   });
 
   if (signupConfirmBack) {
@@ -739,11 +807,12 @@
       if (signupForm) signupForm.reset();
       showSignupContactError("");
       showSignupInterestError("");
+      showSignupConsentError("");
       hideSignupConfirm();
     });
   }
 
-  // Чат «Ирина» остаётся на странице. Отправка открывает Telegram с готовым текстом.
+  // Чат «Ключик»: сообщение уходит в таблицу и в Max. Telegram — только запасной путь.
   var chatRoot = document.getElementById("klyuch-chat");
   var chatPanel = document.getElementById("klyuch-chat-panel");
   var chatForm = document.getElementById("klyuch-chat-form");
@@ -795,6 +864,24 @@
       });
     }
 
+    function showChatResult(sent, tgHref) {
+      var doneText = document.getElementById("klyuch-chat-done-text");
+      var chatTg = document.getElementById("klyuch-chat-tg");
+      var chatPhone = document.getElementById("klyuch-chat-phone");
+      if (doneText) {
+        doneText.textContent = sent
+          ? "Сообщение отправлено. Мы скоро ответим."
+          : "Сейчас сообщение не ушло с сайта. Напишите в Telegram или позвоните.";
+      }
+      if (chatTg) {
+        chatTg.setAttribute("href", tgHref);
+        chatTg.hidden = !!sent;
+      }
+      if (chatPhone) chatPhone.hidden = !!sent;
+      chatForm.hidden = true;
+      if (chatDone) chatDone.hidden = false;
+    }
+
     chatForm.addEventListener("submit", function (e) {
       e.preventDefault();
       setChatError("");
@@ -817,19 +904,34 @@
         chatForm.message.focus();
         return;
       }
+      if (!chatForm.pd_consent || !chatForm.pd_consent.checked) {
+        setChatError("Подтвердите согласие на обработку персональных данных");
+        if (chatForm.pd_consent) chatForm.pd_consent.focus();
+        return;
+      }
       var text = [
         "Здравствуйте!",
         "Имя: " + name,
         "Телефон: " + phoneRaw,
         "Сообщение: " + message,
       ].join("\n");
-      var tgHref = irinaTelegram + "?text=" + encodeURIComponent(text);
-      var chatTg = document.getElementById("klyuch-chat-tg");
-      if (chatTg) chatTg.setAttribute("href", tgHref);
-      window.open(tgHref, "_blank", "noopener,noreferrer");
-      chatForm.hidden = true;
-      if (chatDone) chatDone.hidden = false;
-      chatForm.reset();
+      var tgHref = telegramHref(text);
+      var payload = {
+        kind: "chat",
+        parent: name,
+        contact: phoneRaw,
+        message: message,
+      };
+      var sendBtn = chatForm.querySelector(".klyuch-chat__send");
+      if (sendBtn) sendBtn.disabled = true;
+      deliverLead(payload).then(function () {
+        showChatResult(true, tgHref);
+        chatForm.reset();
+      }).catch(function () {
+        showChatResult(false, tgHref);
+      }).then(function () {
+        if (sendBtn) sendBtn.disabled = false;
+      });
     });
   }
 

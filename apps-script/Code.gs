@@ -43,7 +43,7 @@ var IRINA_HEADERS = [
   "Что важно сейчас",
   "Формат",
 ];
-var MAX_API = "https://platform-api2.max.ru/messages";
+var MAX_API = "https://platform-api.max.ru/messages";
 var MAX_CHAT_DEFAULT = "598477571";
 
 function setupIrinaSheet() {
